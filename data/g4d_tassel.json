@@ -1,0 +1,642 @@
+{
+ "85-477-W117HT-1": {
+  "final_height_m": 1.4849315068493152,
+  "clipped": false,
+  "tassel_scan": 27,
+  "tassel_date": "2024-08-23",
+  "scans": 60,
+  "scans_before_tassel": 27
+ },
+ "85-478-PHT73-1": {
+  "final_height_m": 1.4285714285714284,
+  "clipped": false,
+  "tassel_scan": 28,
+  "tassel_date": "2024-08-23",
+  "scans": 61,
+  "scans_before_tassel": 28
+ },
+ "85-479-DK8-1": {
+  "final_height_m": 1.9882583170254402,
+  "clipped": true,
+  "tassel_scan": 34,
+  "tassel_date": "2024-08-30",
+  "scans": 61,
+  "scans_before_tassel": 34
+ },
+ "85-480-B73-1": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 40,
+  "tassel_date": "2024-09-05",
+  "scans": 61,
+  "scans_before_tassel": 40
+ },
+ "85-481-R229-1": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 36,
+  "tassel_date": "2024-09-01",
+  "scans": 61,
+  "scans_before_tassel": 36
+ },
+ "85-482-T234-1": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 40,
+  "tassel_date": "2024-09-05",
+  "scans": 60,
+  "scans_before_tassel": 40
+ },
+ "85-483-Mo17-1": {
+  "final_height_m": 1.7886497064579254,
+  "clipped": false,
+  "tassel_scan": 41,
+  "tassel_date": "2024-09-07",
+  "scans": 60,
+  "scans_before_tassel": 41
+ },
+ "85-484-R227-1": {
+  "final_height_m": 1.9890410958904108,
+  "clipped": false,
+  "tassel_scan": 39,
+  "tassel_date": "2024-09-05",
+  "scans": 59,
+  "scans_before_tassel": 39
+ },
+ "85-485-CML247-1": {
+  "final_height_m": 1.8661448140900194,
+  "clipped": false,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-07",
+  "scans": 53,
+  "scans_before_tassel": 34
+ },
+ "85-486-NC310-1": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 26,
+  "tassel_date": "2024-08-26",
+  "scans": 54,
+  "scans_before_tassel": 26
+ },
+ "85-487-VA59-1": {
+  "final_height_m": 1.7416829745596867,
+  "clipped": false,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-05",
+  "scans": 54,
+  "scans_before_tassel": 35
+ },
+ "85-488-B65-1": {
+  "final_height_m": 1.9816046966731897,
+  "clipped": true,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-05",
+  "scans": 54,
+  "scans_before_tassel": 35
+ },
+ "85-489-T9-1": {
+  "final_height_m": 0.9146771037181995,
+  "clipped": false,
+  "tassel_scan": 20,
+  "tassel_date": "2024-08-21",
+  "scans": 54,
+  "scans_before_tassel": 20
+ },
+ "85-490-PH207-1": {
+  "final_height_m": 1.9440313111545986,
+  "clipped": false,
+  "tassel_scan": 29,
+  "tassel_date": "2024-08-30",
+  "scans": 54,
+  "scans_before_tassel": 29
+ },
+ "85-492-EP1-1": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 20,
+  "tassel_date": "2024-08-21",
+  "scans": 52,
+  "scans_before_tassel": 20
+ },
+ "85-493-B104-1": {
+  "final_height_m": 1.9412915851272015,
+  "clipped": false,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-05",
+  "scans": 53,
+  "scans_before_tassel": 35
+ },
+ "85-494-T146-1": {
+  "final_height_m": 1.2720156555772992,
+  "clipped": false,
+  "tassel_scan": 27,
+  "tassel_date": "2024-08-27",
+  "scans": 53,
+  "scans_before_tassel": 27
+ },
+ "85-495-F7-1": {
+  "final_height_m": 1.6046966731898238,
+  "clipped": false,
+  "tassel_scan": 19,
+  "tassel_date": "2024-08-20",
+  "scans": 52,
+  "scans_before_tassel": 19
+ },
+ "85-496-HP301-1": {
+  "final_height_m": 1.827788649706458,
+  "clipped": false,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-05",
+  "scans": 53,
+  "scans_before_tassel": 35
+ },
+ "85-497-F196-1": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 26,
+  "tassel_date": "2024-08-26",
+  "scans": 53,
+  "scans_before_tassel": 26
+ },
+ "85-499-VA59-2": {
+  "final_height_m": 1.5906066536203527,
+  "clipped": false,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-05",
+  "scans": 53,
+  "scans_before_tassel": 35
+ },
+ "85-500-NC310-2": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 37,
+  "tassel_date": "2024-09-11",
+  "scans": 53,
+  "scans_before_tassel": 37
+ },
+ "85-501-F196-2": {
+  "final_height_m": 1.9060665362035225,
+  "clipped": false,
+  "tassel_scan": 27,
+  "tassel_date": "2024-08-27",
+  "scans": 53,
+  "scans_before_tassel": 27
+ },
+ "85-502-DK8-2": {
+  "final_height_m": 1.463013698630137,
+  "clipped": false,
+  "tassel_scan": 23,
+  "tassel_date": "2024-08-23",
+  "scans": 53,
+  "scans_before_tassel": 23
+ },
+ "85-503-R227-2": {
+  "final_height_m": 1.8356164383561642,
+  "clipped": false,
+  "tassel_scan": 36,
+  "tassel_date": "2024-09-07",
+  "scans": 53,
+  "scans_before_tassel": 36
+ },
+ "85-504-B73-2": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-05",
+  "scans": 53,
+  "scans_before_tassel": 35
+ },
+ "85-505-T234-2": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 36,
+  "tassel_date": "2024-09-11",
+  "scans": 52,
+  "scans_before_tassel": 36
+ },
+ "85-506-R229-2": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 30,
+  "tassel_date": "2024-09-01",
+  "scans": 52,
+  "scans_before_tassel": 30
+ },
+ "85-507-F7-2": {
+  "final_height_m": 1.4203522504892367,
+  "clipped": false,
+  "tassel_scan": 19,
+  "tassel_date": "2024-08-20",
+  "scans": 52,
+  "scans_before_tassel": 19
+ },
+ "85-508-CML247-2": {
+  "final_height_m": 1.949119373776908,
+  "clipped": true,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-07",
+  "scans": 52,
+  "scans_before_tassel": 35
+ },
+ "85-509-B104-2": {
+  "final_height_m": 1.8747553816046967,
+  "clipped": false,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-05",
+  "scans": 52,
+  "scans_before_tassel": 34
+ },
+ "85-510-EP1-2": {
+  "final_height_m": 1.7534246575342465,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 52,
+  "scans_before_tassel": 22
+ },
+ "85-511-T146-2": {
+  "final_height_m": 1.3542074363992171,
+  "clipped": false,
+  "tassel_scan": 25,
+  "tassel_date": "2024-08-26",
+  "scans": 51,
+  "scans_before_tassel": 25
+ },
+ "85-512-PHT73-2": {
+  "final_height_m": 1.761252446183953,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 51,
+  "scans_before_tassel": 22
+ },
+ "85-513-HP301-2": {
+  "final_height_m": 1.8551859099804304,
+  "clipped": true,
+  "tassel_scan": 30,
+  "tassel_date": "2024-09-01",
+  "scans": 52,
+  "scans_before_tassel": 30
+ },
+ "85-514-PH207-2": {
+  "final_height_m": 1.9174168297455967,
+  "clipped": false,
+  "tassel_scan": 26,
+  "tassel_date": "2024-08-27",
+  "scans": 52,
+  "scans_before_tassel": 26
+ },
+ "85-515-T9-2": {
+  "final_height_m": 0.8140900195694716,
+  "clipped": false,
+  "tassel_scan": 19,
+  "tassel_date": "2024-08-20",
+  "scans": 52,
+  "scans_before_tassel": 19
+ },
+ "85-516-W117HT-2": {
+  "final_height_m": 1.5772994129158513,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 52,
+  "scans_before_tassel": 22
+ },
+ "85-517-B65-2": {
+  "final_height_m": 1.9882583170254402,
+  "clipped": true,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-05",
+  "scans": 52,
+  "scans_before_tassel": 34
+ },
+ "85-518-Mo17-2": {
+  "final_height_m": 1.9682974559686888,
+  "clipped": true,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-05",
+  "scans": 52,
+  "scans_before_tassel": 34
+ },
+ "85-519-DK8-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-05",
+  "scans": 52,
+  "scans_before_tassel": 34
+ },
+ "85-520-EP1-3": {
+  "final_height_m": 1.847358121330724,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 52,
+  "scans_before_tassel": 22
+ },
+ "85-521-VA59-3": {
+  "final_height_m": 1.679060665362035,
+  "clipped": false,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-05",
+  "scans": 52,
+  "scans_before_tassel": 34
+ },
+ "85-522-CML247-3": {
+  "final_height_m": 1.9839530332681017,
+  "clipped": true,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-07",
+  "scans": 52,
+  "scans_before_tassel": 35
+ },
+ "85-523-B73-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 27,
+  "tassel_date": "2024-08-30",
+  "scans": 51,
+  "scans_before_tassel": 27
+ },
+ "85-524-R229-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-05",
+  "scans": 51,
+  "scans_before_tassel": 33
+ },
+ "85-525-PH207-3": {
+  "final_height_m": 1.8356164383561642,
+  "clipped": false,
+  "tassel_scan": 27,
+  "tassel_date": "2024-08-30",
+  "scans": 51,
+  "scans_before_tassel": 27
+ },
+ "85-526-R227-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-07",
+  "scans": 51,
+  "scans_before_tassel": 34
+ },
+ "85-527-PHT73-3": {
+  "final_height_m": 1.2524461839530332,
+  "clipped": false,
+  "tassel_scan": 25,
+  "tassel_date": "2024-08-26",
+  "scans": 51,
+  "scans_before_tassel": 25
+ },
+ "85-528-F196-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 26,
+  "tassel_date": "2024-08-28",
+  "scans": 51,
+  "scans_before_tassel": 26
+ },
+ "85-529-T234-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-07",
+  "scans": 50,
+  "scans_before_tassel": 34
+ },
+ "85-530-HP301-3": {
+  "final_height_m": 1.8238747553816046,
+  "clipped": false,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-05",
+  "scans": 51,
+  "scans_before_tassel": 33
+ },
+ "85-532-B65-3": {
+  "final_height_m": 1.9726027397260273,
+  "clipped": true,
+  "tassel_scan": 29,
+  "tassel_date": "2024-09-01",
+  "scans": 51,
+  "scans_before_tassel": 29
+ },
+ "85-533-F7-3": {
+  "final_height_m": 1.557729941291585,
+  "clipped": false,
+  "tassel_scan": 21,
+  "tassel_date": "2024-08-22",
+  "scans": 51,
+  "scans_before_tassel": 21
+ },
+ "85-534-T146-3": {
+  "final_height_m": 1.303326810176125,
+  "clipped": false,
+  "tassel_scan": 26,
+  "tassel_date": "2024-08-28",
+  "scans": 51,
+  "scans_before_tassel": 26
+ },
+ "85-535-W117HT-3": {
+  "final_height_m": 1.4833659491193738,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 51,
+  "scans_before_tassel": 22
+ },
+ "85-536-T9-3": {
+  "final_height_m": 0.7592954990215264,
+  "clipped": false,
+  "tassel_scan": 21,
+  "tassel_date": "2024-08-22",
+  "scans": 51,
+  "scans_before_tassel": 21
+ },
+ "85-537-B104-3": {
+  "final_height_m": 1.9138943248532287,
+  "clipped": false,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-05",
+  "scans": 51,
+  "scans_before_tassel": 33
+ },
+ "85-538-Mo17-3": {
+  "final_height_m": 1.9256360078277885,
+  "clipped": false,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-05",
+  "scans": 51,
+  "scans_before_tassel": 33
+ },
+ "85-539-NC310-3": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-05",
+  "scans": 51,
+  "scans_before_tassel": 33
+ },
+ "85-540-CML247-4": {
+  "final_height_m": 1.851272015655577,
+  "clipped": false,
+  "tassel_scan": 35,
+  "tassel_date": "2024-09-11",
+  "scans": 51,
+  "scans_before_tassel": 35
+ },
+ "85-541-B73-4": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 29,
+  "tassel_date": "2024-09-01",
+  "scans": 51,
+  "scans_before_tassel": 29
+ },
+ "85-542-B104-4": {
+  "final_height_m": 1.9060665362035225,
+  "clipped": false,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-05",
+  "scans": 51,
+  "scans_before_tassel": 33
+ },
+ "85-543-R229-4": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 32,
+  "tassel_date": "2024-09-05",
+  "scans": 50,
+  "scans_before_tassel": 32
+ },
+ "85-545-HP301-4": {
+  "final_height_m": 1.8046966731898237,
+  "clipped": false,
+  "tassel_scan": 28,
+  "tassel_date": "2024-09-01",
+  "scans": 50,
+  "scans_before_tassel": 28
+ },
+ "85-546-R227-4": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-07",
+  "scans": 50,
+  "scans_before_tassel": 33
+ },
+ "85-547-NC310-4": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 33,
+  "tassel_date": "2024-09-07",
+  "scans": 50,
+  "scans_before_tassel": 33
+ },
+ "85-548-EP1-4": {
+  "final_height_m": 1.796477495107632,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 50,
+  "scans_before_tassel": 22
+ },
+ "85-549-T9-4": {
+  "final_height_m": 1.0019569471624266,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-23",
+  "scans": 49,
+  "scans_before_tassel": 22
+ },
+ "85-550-F7-4": {
+  "final_height_m": 1.5225048923679059,
+  "clipped": false,
+  "tassel_scan": 19,
+  "tassel_date": "2024-08-20",
+  "scans": 49,
+  "scans_before_tassel": 19
+ },
+ "85-551-B65-4": {
+  "final_height_m": 1.7651663405088063,
+  "clipped": false,
+  "tassel_scan": 34,
+  "tassel_date": "2024-09-11",
+  "scans": 49,
+  "scans_before_tassel": 34
+ },
+ "85-552-T234-4": {
+  "final_height_m": 2.0,
+  "clipped": true,
+  "tassel_scan": 32,
+  "tassel_date": "2024-09-07",
+  "scans": 48,
+  "scans_before_tassel": 32
+ },
+ "85-553-Mo17-4": {
+  "final_height_m": 1.9894324853228962,
+  "clipped": true,
+  "tassel_scan": 27,
+  "tassel_date": "2024-09-01",
+  "scans": 48,
+  "scans_before_tassel": 27
+ },
+ "85-554-PHT73-4": {
+  "final_height_m": 1.3502935420743638,
+  "clipped": false,
+  "tassel_scan": 21,
+  "tassel_date": "2024-08-23",
+  "scans": 47,
+  "scans_before_tassel": 21
+ },
+ "85-555-DK8-4": {
+  "final_height_m": 1.4661448140900195,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-24",
+  "scans": 47,
+  "scans_before_tassel": 22
+ },
+ "85-556-T146-4": {
+  "final_height_m": 1.2579256360078277,
+  "clipped": false,
+  "tassel_scan": 22,
+  "tassel_date": "2024-08-24",
+  "scans": 47,
+  "scans_before_tassel": 22
+ },
+ "85-557-F196-4": {
+  "final_height_m": 1.9138943248532287,
+  "clipped": false,
+  "tassel_scan": 25,
+  "tassel_date": "2024-08-30",
+  "scans": 47,
+  "scans_before_tassel": 25
+ },
+ "85-558-W117HT-4": {
+  "final_height_m": 1.5318982387475537,
+  "clipped": false,
+  "tassel_scan": 24,
+  "tassel_date": "2024-08-26",
+  "scans": 47,
+  "scans_before_tassel": 24
+ },
+ "85-559-PH207-4": {
+  "final_height_m": 1.8356164383561642,
+  "clipped": false,
+  "tassel_scan": 25,
+  "tassel_date": "2024-08-30",
+  "scans": 47,
+  "scans_before_tassel": 25
+ },
+ "85-560-VA59-4": {
+  "final_height_m": 1.5342465753424657,
+  "clipped": false,
+  "tassel_scan": 32,
+  "tassel_date": "2024-09-11",
+  "scans": 47,
+  "scans_before_tassel": 32
+ }
+}

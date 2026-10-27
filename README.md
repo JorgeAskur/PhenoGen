@@ -1,0 +1,115 @@
+# Maize 4D generator
+
+This repository holds the generator that grows synthetic maize plants day by day, starting from a real seedling scan. Each plant is described in the PhenoFrame descriptor on every scan day. The generator is the hybrid of the collaborator's L-system growth model (EvoEngine) and models fitted to reconstructed greenhouse plants.
+
+The code here is the generator as it was **frozen on 2026-10-24 (G70)**. Its models were fitted on replicates 1–3 of 20 genotypes, with replicate 4 held out.
+
+**Exact reproduction.** Run from this repository, the generator reproduces the frozen run's outputs byte for byte. For example, new plant B73_00 (seedling 85-480-B73-1, seed 3001) matches on every file of all 40 days. `python scripts/check_frozen.py` shows which files have changed since the freeze.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `phenoparse/` | Generator and calibration modules, named by stage. The entry point is `g70_true_leaf.py`. |
+| `scripts/g56_dev_folds.py` | Calibration harness: every stage of the chain, on development folds 1–3. |
+| `scripts/g70_final.py` | The same chain on the final split (reps 1–3 train, rep 4 held out). Writes `data/g70_final/f4/`. |
+| `scripts/g70_final_baselines.py` | New plants per genotype, plus the two baselines (neural sequence model, per-genotype median). |
+| `scripts/g71_genotype_interp.py` | Grows a plant between two genotypes. |
+| `procmaize_arc/`, `procmaize_break/`, `procmaize_render_arc/` | PhenoFrame engine builds, as C++ source plus a prebuilt Windows x64 `maize_c_api.dll`. Rebuild with `build.bat`. |
+| `data/g70_final/f4/` | The final run's fitted models. `growth/` holds one growth fit per genotype. |
+| `data/g31_interim_variation.json` | Plant-to-plant variation spreads, shared by all folds. |
+| `data/g55_breaks/`, `data/g64_engine_table.json` | Inputs to the break and leaf-shape stages. |
+| `reports/g6*_photo_*.json`, `reports/g70_shapes.json`, `reports/g64_skeleton.json` | Calibration targets measured from the facility photos, so the photos are not needed. |
+| `reports/g21_consolidated_*.json` | Which plants are consolidated; the split reads this. |
+| `reports/g70_final_realism.{json,md}` | The final run's realism results. |
+| `reports/g70_freeze.sha256` | The freeze record. |
+
+## Setup
+
+1. Install Python 3.13 and run `pip install -r requirements.txt`.
+2. Install **PhenoFrame**, the descriptor and its Python API (`pymaize`), from <https://github.com/JorgeAskur/PhenoFrame> with `pip install -e`. If it isn't installed, `phenoparse/maize_api.py` looks in `SEARCH_PATHS`.
+3. Make your own builds reachable. Set these constants, all in `phenoparse/g23_growth_fit.py` and `phenoparse/g22_growth_axiom.py`:
+   - `EVOENGINE`: your EvoEngine-maize checkout, for `Scripts/maize/native_profile_binding.py` and `Resources/MaizeProject/growth_share/profiles/<genotype>.profile.json`;
+   - `EXE`: `maize_calibration.exe`, used only by the growth-fit stage;
+   - `HANDOFF`: the L-system growth handoff folder.
+4. Add the data that is not in git:
+   - `data/g21_consolidated/` (7.3 GB): the consolidated real plants, with one PhenoFrame descriptor per scan day. The generator reads a seedling's first scan and its scan days from here, and the calibration stages read the training plants.
+   - The raw greenhouse folder (20 genotypes, voxels and skeletons): set `REAL_ROOT` in `phenoparse/r74_real_comparison.py`. The plant list and split are read from it.
+   - The facility photos (`RAW` in `scripts/g62_best_view.py` and `scripts/facility_growth_gif.py`): needed only to remeasure the photo targets or render over the real photos.
+
+Paths inside the repository are relative to its root, so run every command from there.
+
+## Grow a plant
+
+```sh
+python -m phenoparse.g70_true_leaf 85-480-B73-1 --genotype B73 \
+  --params "data/g70_final/f4/growth/B73_85-480-B73-1+85-504-B73-2+85-523-B73-3.json" \
+  --model data/g70_final/f4/model.json --breaks data/g70_final/f4/g63.json --spread data/g70_final/f4/g62.json \
+  --shape data/g70_final/f4/g64.json --life data/g70_final/f4/g66.json --hang data/g70_final/f4/g69.json \
+  --photo data/g70_final/f4/g70.json --posture data/g70_final/f4/g25.json --development data/g70_final/f4/g26.json \
+  --variation data/g31_interim_variation.json --seed 3001 --out out/B73_new
+```
+
+**Arguments.** The first argument is the seedling, a consolidated real plant. The plant grows over that seedling's scan days, and `--seed` sets everything random.
+
+**Output.** One folder per day, each holding:
+- `plant.xml`: the PhenoFrame descriptor;
+- `plant_seen.xml`: what a scan would show, with whorl leaves, held dying leaves and hanging tips removed;
+- `plant.obj`: the mesh;
+- `tracks.json`: leaf identities across days.
+
+**Many plants.** `python scripts/g70_final_baselines.py new 4` grows 20 new plants per genotype on 4 workers. New plant k starts from training seedling k mod 3, with seed 3001 + k.
+
+**Rendering.** `scripts/g69_remesh.py` remeshes with the render engine. `scripts/growth_gif_blender_photo.py` renders in Blender 5.
+
+## Calibrate
+
+The chain fits every model the generator uses. Each stage reads only the training plants.
+
+```sh
+python scripts/g70_final.py all              # the whole chain on the final split -> data/g70_final/f4/
+python scripts/g70_final.py STAGE [GENOTYPE ...]
+python scripts/g56_dev_folds.py STAGE FOLD --method g70   # development folds 1-3 (rep r held out)
+```
+
+The stages run in this order, and each one resumes:
+
+| Stage | Method | What it fits |
+|---|---|---|
+| `fits` | G48 | Growth per genotype on its training plants, through the L-system (`maize_calibration.exe`). |
+| `models` | G25, G26, G52 | Posture over time, development, and each genotype's height curve. |
+| `prep`, `calibrate` | G53 | Posture by leaf rank and stage, and length by stage. |
+| `count` | G58 | Each genotype's leaf emission. |
+| `genostage` | G60 | Each genotype's length, droop and angle by stage. |
+| `breaks`, `spread`, `breakcal` | G63 | Leaf break timing and leaf spread. |
+| `photoshape` | G64 | Leaf shape against the photos. |
+| `life` | G66 | Leaf life and death. |
+| `reach`, `arc` | G68, G69 | Hanging tips and leaf arc against the photos. |
+| `photoleaf` | G70 | Each genotype's end-of-life leaf shapes from the photos (`reports/g70_shapes.json`). |
+| `generate`, `realism` | G70 | Regrowth of the held-out plants, and the realism report. |
+
+**The realism bar.** For each trait and stage, the gap between the generated plant and its real plant is compared with the gap between real siblings of the same genotype. The results are in `reports/g70_final_realism.md`.
+
+**Before recalibrating:**
+- **Back up the shipped models.** `data/g70_final/f4/` holds the frozen models, so copy it first, or point `h.OUT` in `scripts/g70_final.py` at a new folder.
+- **Keep replicate 4 held out.** Develop on folds 1–3 (`g56_dev_folds.py`), and run the final split only to report.
+- **No tassels.** The generator turns them off, and the calibration targets exclude them.
+- **Native parameters only.** Changes go through the descriptor's own leaf parameters (including `droopExponent` and `sideBend`), never through control-point overrides.
+
+## Between two genotypes
+
+`python scripts/g71_genotype_interp.py run B73 CML247` grows two strips of plants (from each genotype's first training seedling, seed 3001) at mixes t = 0, 0.25, 0.5, 0.75 and 1.
+
+**How it works.** Each fitted genotype entry is blended, and so is the EvoEngine profile:
+- numbers linearly;
+- height curves on a daily grid;
+- tip samples by quantiles;
+- photo leaf samples as a mixture.
+
+`scripts/g71_run.py` runs the generator unchanged, pointed at the blended profile.
+
+**Checks.** `check` confirms that t = 0 and t = 1 reproduce the frozen plants byte for byte. `summary` prints the traits along each strip.
+
+## Requirements of the shipped DLLs
+
+The engine DLLs are built for Windows x64. On another platform, build `maize_c_api` from the source in each `procmaize_*` folder; `build.bat` shows the flags.

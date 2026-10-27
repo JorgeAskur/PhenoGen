@@ -1,0 +1,13 @@
+numpy==2.5.2
+scipy==1.18.1
+scikit-image==0.26.0
+scikit-learn==1.9.0
+opencv-python==5.0.0.93
+pillow==12.3.0
+trimesh==5.1.0
+torch==2.11.0
+cma==4.5.0
+matplotlib==3.11.1
+pandas==3.0.5
+robust_laplacian==1.1.0
+# PhenoFrame (pymaize): pip install -e <your PhenoFrame checkout>  (https://github.com/JorgeAskur/PhenoFrame)

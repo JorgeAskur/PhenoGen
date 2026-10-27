@@ -1,0 +1,1 @@
+{"plant": "85-513-HP301-2", "day": 0.7890046296296296, "tracks": [0, 3, 5, 8, 9, 10], "kept": [true, true, true, false, true, true], "leaves": [{"leaf": 5, "length": 0.24886391, "broken": false, "b": 1.0, "k": 0.0, "delta": -38.0, "angle": 26.171815870000003, "droop": -79.62310219, "exponent": 1.23916362}]}

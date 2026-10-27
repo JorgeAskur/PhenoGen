@@ -1,0 +1,978 @@
+{
+ "genotype": "T9",
+ "plants": [
+  "85-489-T9-1",
+  "85-515-T9-2",
+  "85-536-T9-3"
+ ],
+ "parameters": {
+  "start_drop_share": 0.221958182478441,
+  "start_drop_day": 13.226913372772707,
+  "emission_interval_days": 9.747530508237206,
+  "organ_expansion_days": 7.5236032599017415,
+  "internode_length_m": 0.07669187470634312,
+  "future_leaf_length_m": 0.4851454884951812,
+  "observed_stem_duration_days": 60.54871296189169,
+  "observed_stem_factor": 2.8196139830738347,
+  "observed_leaf_duration_days": 27.813640183747616,
+  "lower_leaf_residual_factor": 3.0692894208574666,
+  "upper_leaf_residual_factor": 3.4711493924889933,
+  "leaf_curve_power": 0.5828774681821576,
+  "internode_curve_power": 0.5907083023764946,
+  "apex_phase_fraction": 0.882979421790643,
+  "future_morphology_strength": 0.5446223101672697,
+  "insertion_angle_multiplier": 0.45,
+  "total_phytomers": 7.885922221796006,
+  "leaf_expansion_days": 3.177646953628311,
+  "lower_future_leaf_scale": 1.1352633455259402,
+  "upper_future_leaf_scale": 0.9570381004068287,
+  "observed_shape_strength": 0.7499250000000001,
+  "observed_shape_days": 60.0,
+  "angle_curve_power": 0.526,
+  "bending_development_power": 2.5,
+  "bending_multiplier": 0.0,
+  "gravity_compliance": 0.0,
+  "emergence_angle_degrees": 3.5637499999999998,
+  "phyllotaxis_degrees": 200.0,
+  "flag_leaf_length_scale": 0.3050082144375712,
+  "bending_along_power": 2.305675,
+  "lower_plastochron_scale": 1.5639906467724862,
+  "upper_plastochron_scale": 0.4086498770429905,
+  "axiom_phase_blend": 0.064,
+  "azimuth_offset_degrees": -57.6,
+  "leaf_pose_duration_scale": 1.72,
+  "leaf_lifespan_days": 80.33309508517544,
+  "senescence_duration_days": 25.813871359257583,
+  "senescence_droop_degrees": 0.0,
+  "leaf_abscission_delay_days": 77.83418728278595
+ },
+ "fitted": [
+  "emission_interval_days",
+  "organ_expansion_days",
+  "internode_length_m",
+  "future_leaf_length_m",
+  "observed_stem_duration_days",
+  "observed_stem_factor",
+  "observed_leaf_duration_days",
+  "lower_leaf_residual_factor",
+  "upper_leaf_residual_factor",
+  "leaf_curve_power",
+  "internode_curve_power",
+  "apex_phase_fraction",
+  "total_phytomers",
+  "leaf_expansion_days",
+  "lower_future_leaf_scale",
+  "upper_future_leaf_scale",
+  "flag_leaf_length_scale",
+  "lower_plastochron_scale",
+  "upper_plastochron_scale",
+  "leaf_lifespan_days",
+  "senescence_duration_days",
+  "leaf_abscission_delay_days",
+  "start_drop_share",
+  "start_drop_day"
+ ],
+ "bounds": {
+  "emission_interval_days": [
+   1.0,
+   10.0
+  ],
+  "organ_expansion_days": [
+   3.0,
+   45.0
+  ],
+  "internode_length_m": [
+   0.008,
+   0.3
+  ],
+  "future_leaf_length_m": [
+   0.05,
+   1.3
+  ],
+  "observed_stem_duration_days": [
+   5.0,
+   65.0
+  ],
+  "observed_stem_factor": [
+   1.0,
+   10.0
+  ],
+  "observed_leaf_duration_days": [
+   3.0,
+   40.0
+  ],
+  "lower_leaf_residual_factor": [
+   1.0,
+   3.5
+  ],
+  "upper_leaf_residual_factor": [
+   1.0,
+   4.0
+  ],
+  "leaf_curve_power": [
+   0.5,
+   2.5
+  ],
+  "internode_curve_power": [
+   0.5,
+   2.5
+  ],
+  "apex_phase_fraction": [
+   0.0,
+   0.95
+  ],
+  "total_phytomers": [
+   6.0,
+   28.0
+  ],
+  "leaf_expansion_days": [
+   3.0,
+   45.0
+  ],
+  "lower_future_leaf_scale": [
+   0.3,
+   2.5
+  ],
+  "upper_future_leaf_scale": [
+   0.2,
+   2.5
+  ],
+  "flag_leaf_length_scale": [
+   0.3,
+   1.5
+  ],
+  "lower_plastochron_scale": [
+   0.4,
+   2.5
+  ],
+  "upper_plastochron_scale": [
+   0.4,
+   2.5
+  ],
+  "leaf_lifespan_days": [
+   5.0,
+   90.0
+  ],
+  "senescence_duration_days": [
+   5.0,
+   45.0
+  ],
+  "leaf_abscission_delay_days": [
+   0.0,
+   180.0
+  ],
+  "start_drop_share": [
+   0.0,
+   1.0
+  ],
+  "start_drop_day": [
+   0.0,
+   40.0
+  ]
+ },
+ "loss_delivered": 19.052025541803058,
+ "loss_fitted": 3.237743042228944,
+ "evals": 1500,
+ "every_nth_scan": 3,
+ "stages": "1: all targets but survivors from the delivered values; 2: from stage 1 + aging grid, all targets",
+ "objective": "hybrid",
+ "start_leaf_loss": null,
+ "evaluation": {
+  "fitted": {
+   "85-489-T9-1": {
+    "loss": 8.688321987830129,
+    "parts": {
+     "top": 0.22280308481166733,
+     "bottom": 0.7936561065440721,
+     "count": 0.5185185185185185,
+     "length": 2.9504577223209347,
+     "top_length": 2.1095591253560593,
+     "survivors": 0.4583333333333333,
+     "heights": 0.15461375548577833,
+     "top_gaps": 0.8740618458324558,
+     "final_top": 0.6063184956273099,
+     "final_count": 0.0
+    },
+    "series": [
+     {
+      "day": 0.0,
+      "real_top": 0.21662055,
+      "grown_top": 0.21662055,
+      "real_count": 4,
+      "grown_count": 2,
+      "real_median_length": 0.2090129314671759,
+      "grown_median_length": 0.2569347202122151
+     },
+     {
+      "day": 0.7886226851851852,
+      "real_top": 0.21590462,
+      "grown_top": 0.22113281781157787,
+      "real_count": 4,
+      "grown_count": 3,
+      "real_median_length": 0.20982254827903374,
+      "grown_median_length": 0.2553197764241021
+     },
+     {
+      "day": 1.8458333333333334,
+      "real_top": 0.21573793,
+      "grown_top": 0.2343630596193935,
+      "real_count": 5,
+      "grown_count": 5,
+      "real_median_length": 0.24197810338634834,
+      "grown_median_length": 0.23439854301374452
+     },
+     {
+      "day": 2.7375462962962964,
+      "real_top": 0.22007277,
+      "grown_top": 0.24745432189690367,
+      "real_count": 5,
+      "grown_count": 5,
+      "real_median_length": 0.24986099471399387,
+      "grown_median_length": 0.31142844711409856
+     },
+     {
+      "day": 4.737615740740741,
+      "real_top": 0.27436896,
+      "grown_top": 0.2818344809447515,
+      "real_count": 7,
+      "grown_count": 5,
+      "real_median_length": 0.263463428926161,
+      "grown_median_length": 0.3687745073427188
+     },
+     {
+      "day": 5.732939814814815,
+      "real_top": 0.28512541,
+      "grown_top": 0.30105020597560506,
+      "real_count": 6,
+      "grown_count": 5,
+      "real_median_length": 0.28410205185467674,
+      "grown_median_length": 0.3972187415824982
+     },
+     {
+      "day": 6.684074074074074,
+      "real_top": 0.31386041,
+      "grown_top": 0.3189300501321752,
+      "real_count": 6,
+      "grown_count": 5,
+      "real_median_length": 0.2990844949691902,
+      "grown_median_length": 0.42187760633544996
+     },
+     {
+      "day": 7.682476851851852,
+      "real_top": 0.3341223,
+      "grown_top": 0.33275650887982866,
+      "real_count": 7,
+      "grown_count": 5,
+      "real_median_length": 0.30440313434023913,
+      "grown_median_length": 0.44594232954679436
+     },
+     {
+      "day": 9.108854166666667,
+      "real_top": 0.41464678,
+      "grown_top": 0.352485154143501,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3189595624359887,
+      "grown_median_length": 0.44478548066812285
+     },
+     {
+      "day": 9.676979166666667,
+      "real_top": 0.41632064,
+      "grown_top": 0.36082581273020287,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.31155448980137823,
+      "grown_median_length": 0.45396178962280065
+     },
+     {
+      "day": 12.008321759259259,
+      "real_top": 0.45378169,
+      "grown_top": 0.400038867296357,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.33822913979494806,
+      "grown_median_length": 0.4873039061364355
+     },
+     {
+      "day": 12.676979166666667,
+      "real_top": 0.45266093,
+      "grown_top": 0.41302010419568214,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3520308414700032,
+      "grown_median_length": 0.4864411607752431
+     },
+     {
+      "day": 13.810046296296296,
+      "real_top": 0.5084782,
+      "grown_top": 0.4344176368918928,
+      "real_count": 7,
+      "grown_count": 5,
+      "real_median_length": 0.34423080468990686,
+      "grown_median_length": 0.5001564763802584
+     },
+     {
+      "day": 14.820266203703703,
+      "real_top": 0.5070411,
+      "grown_top": 0.457360157819635,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3938296284779001,
+      "grown_median_length": 0.49898300012619773
+     },
+     {
+      "day": 15.769710648148148,
+      "real_top": 0.50740733,
+      "grown_top": 0.47613805666232106,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.37608019584464264,
+      "grown_median_length": 0.5045659805446788
+     },
+     {
+      "day": 16.854953703703703,
+      "real_top": 0.51520406,
+      "grown_top": 0.4937324166129265,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3810954071587773,
+      "grown_median_length": 0.5109752598491881
+     },
+     {
+      "day": 17.681273148148147,
+      "real_top": 0.51705615,
+      "grown_top": 0.5097744859058436,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.40482947490322785,
+      "grown_median_length": 0.5158789028972373
+     },
+     {
+      "day": 18.681041666666665,
+      "real_top": 0.51722988,
+      "grown_top": 0.5290514453614495,
+      "real_count": 8,
+      "grown_count": 6,
+      "real_median_length": 0.43257460806569376,
+      "grown_median_length": 0.5218434081073628
+     },
+     {
+      "day": 19.676724537037035,
+      "real_top": 0.61200463,
+      "grown_top": 0.5633731572684466,
+      "real_count": 8,
+      "grown_count": 7,
+      "real_median_length": 0.40434940056285523,
+      "grown_median_length": 0.48596903753842974
+     },
+     {
+      "day": 20.679479166666667,
+      "real_top": 0.60015223,
+      "grown_top": 0.5860766482824991,
+      "real_count": 9,
+      "grown_count": 7,
+      "real_median_length": 0.41028939068822057,
+      "grown_median_length": 0.4859690375384298
+     },
+     {
+      "day": 21.678113425925925,
+      "real_top": 0.58824819,
+      "grown_top": 0.6109892867544982,
+      "real_count": 9,
+      "grown_count": 7,
+      "real_median_length": 0.4214138324436582,
+      "grown_median_length": 0.48596903753842974
+     },
+     {
+      "day": 21.985810185185183,
+      "real_top": 0.59983109,
+      "grown_top": 0.6178929053175655,
+      "real_count": 9,
+      "grown_count": 7,
+      "real_median_length": 0.4259736282953034,
+      "grown_median_length": 0.4859690375384298
+     },
+     {
+      "day": 22.678668981481483,
+      "real_top": 0.65591844,
+      "grown_top": 0.6332969563564778,
+      "real_count": 9,
+      "grown_count": 7,
+      "real_median_length": 0.43304570028366335,
+      "grown_median_length": 0.4859690375384298
+     },
+     {
+      "day": 23.679826388888888,
+      "real_top": 0.67435434,
+      "grown_top": 0.6551432085817461,
+      "real_count": 10,
+      "grown_count": 7,
+      "real_median_length": 0.46230297470284454,
+      "grown_median_length": 0.4859690375384296
+     },
+     {
+      "day": 30.679479166666667,
+      "real_top": 0.68874714,
+      "grown_top": 0.7276032877313212,
+      "real_count": 10,
+      "grown_count": 7,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.4859690375384297
+     },
+     {
+      "day": 37.67947916666667,
+      "real_top": 0.68874714,
+      "grown_top": 0.7882824007706558,
+      "real_count": 10,
+      "grown_count": 7,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.48596903753842985
+     },
+     {
+      "day": 44.67947916666667,
+      "real_top": 0.68874714,
+      "grown_top": 0.8467409417279093,
+      "real_count": 10,
+      "grown_count": 7,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.4859690375384296
+     }
+    ]
+   },
+   "85-515-T9-2": {
+    "loss": 7.516284218907159,
+    "parts": {
+     "top": 0.40811245360234777,
+     "bottom": 0.6611448038828073,
+     "count": 0.24242424242424246,
+     "length": 3.5830339410336904,
+     "top_length": 1.1692593025416276,
+     "survivors": 0.38636363636363635,
+     "heights": 0.14829037540675363,
+     "top_gaps": 0.7926740603113349,
+     "final_top": 0.12498140334071849,
+     "final_count": 0.0
+    },
+    "series": [
+     {
+      "day": 0.0,
+      "real_top": 0.21777926,
+      "grown_top": 0.17677877,
+      "real_count": 5,
+      "grown_count": 2,
+      "real_median_length": 0.19931596433414317,
+      "grown_median_length": 0.2880241308229059
+     },
+     {
+      "day": 0.7889699074074074,
+      "real_top": 0.2242862,
+      "grown_top": 0.22231766140191103,
+      "real_count": 5,
+      "grown_count": 4,
+      "real_median_length": 0.21220569607008355,
+      "grown_median_length": 0.2589353652571323
+     },
+     {
+      "day": 1.845162037037037,
+      "real_top": 0.23705203,
+      "grown_top": 0.23729505343816237,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.25456689283507095,
+      "grown_median_length": 0.23997811043582917
+     },
+     {
+      "day": 2.7393287037037037,
+      "real_top": 0.2367613,
+      "grown_top": 0.25044970510158576,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.27534700725337813,
+      "grown_median_length": 0.3178952007587144
+     },
+     {
+      "day": 4.738020833333334,
+      "real_top": 0.27332524,
+      "grown_top": 0.2857848622518758,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.3216328265075009,
+      "grown_median_length": 0.381406597715667
+     },
+     {
+      "day": 5.735891203703703,
+      "real_top": 0.29390701,
+      "grown_top": 0.30496013549912393,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.3243301043006688,
+      "grown_median_length": 0.41045174689383734
+     },
+     {
+      "day": 6.685543981481482,
+      "real_top": 0.30996916,
+      "grown_top": 0.322841194788975,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.34845181560328664,
+      "grown_median_length": 0.4213256421403075
+     },
+     {
+      "day": 7.696087962962963,
+      "real_top": 0.32525659,
+      "grown_top": 0.3461592932173412,
+      "real_count": 7,
+      "grown_count": 7,
+      "real_median_length": 0.3212982664106065,
+      "grown_median_length": 0.39012375482288814
+     },
+     {
+      "day": 8.800150462962963,
+      "real_top": 0.39934056,
+      "grown_top": 0.36586301863417614,
+      "real_count": 8,
+      "grown_count": 7,
+      "real_median_length": 0.27356117535898705,
+      "grown_median_length": 0.418641663926045
+     },
+     {
+      "day": 9.678587962962963,
+      "real_top": 0.41554975,
+      "grown_top": 0.3814532672483323,
+      "real_count": 7,
+      "grown_count": 7,
+      "real_median_length": 0.2786708062008362,
+      "grown_median_length": 0.46062783391371454
+     },
+     {
+      "day": 12.008009259259259,
+      "real_top": 0.41644037,
+      "grown_top": 0.4399478319293566,
+      "real_count": 6,
+      "grown_count": 8,
+      "real_median_length": 0.3290985507160231,
+      "grown_median_length": 0.46534632206259474
+     },
+     {
+      "day": 12.676747685185186,
+      "real_top": 0.42174048,
+      "grown_top": 0.45712614163037146,
+      "real_count": 7,
+      "grown_count": 8,
+      "real_median_length": 0.32786601556178785,
+      "grown_median_length": 0.46681237151959326
+     },
+     {
+      "day": 13.814328703703703,
+      "real_top": 0.42567092,
+      "grown_top": 0.4830481299878578,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.37463058863437465,
+      "grown_median_length": 0.47711245563807014
+     },
+     {
+      "day": 14.823576388888888,
+      "real_top": 0.43290393,
+      "grown_top": 0.5036463941136095,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3832117101057236,
+      "grown_median_length": 0.48623735382951194
+     },
+     {
+      "day": 15.77318287037037,
+      "real_top": 0.44277374,
+      "grown_top": 0.5216224254612504,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.3838723225668893,
+      "grown_median_length": 0.4948152812212829
+     },
+     {
+      "day": 16.857939814814817,
+      "real_top": 0.46936072,
+      "grown_top": 0.5390635662469101,
+      "real_count": 5,
+      "grown_count": 6,
+      "real_median_length": 0.3585099601154007,
+      "grown_median_length": 0.5046090516136705
+     },
+     {
+      "day": 17.685405092592593,
+      "real_top": 0.47132757,
+      "grown_top": 0.5480407870814801,
+      "real_count": 5,
+      "grown_count": 6,
+      "real_median_length": 0.37157627210224514,
+      "grown_median_length": 0.5120800930895343
+     },
+     {
+      "day": 18.68423611111111,
+      "real_top": 0.47401699,
+      "grown_top": 0.5553324476663505,
+      "real_count": 5,
+      "grown_count": 6,
+      "real_median_length": 0.36238598178142584,
+      "grown_median_length": 0.5184657435728814
+     },
+     {
+      "day": 19.678912037037037,
+      "real_top": 0.50716719,
+      "grown_top": 0.5610541343546342,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.3872279440693417,
+      "grown_median_length": 0.5231308886646282
+     },
+     {
+      "day": 20.682476851851852,
+      "real_top": 0.60808602,
+      "grown_top": 0.5668269527089246,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3772106420261519,
+      "grown_median_length": 0.5278572203243062
+     },
+     {
+      "day": 21.68023148148148,
+      "real_top": 0.6062806,
+      "grown_top": 0.5740497973599591,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3731981099297052,
+      "grown_median_length": 0.5325795287357485
+     },
+     {
+      "day": 22.681655092592592,
+      "real_top": 0.60604027,
+      "grown_top": 0.5828533449157407,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.3681507480764957,
+      "grown_median_length": 0.5373466171002533
+     },
+     {
+      "day": 29.678912037037037,
+      "real_top": 0.7145035200000002,
+      "grown_top": 0.6443664584342966,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.5691444327153118
+     },
+     {
+      "day": 36.67891203703704,
+      "real_top": 0.7145035200000002,
+      "grown_top": 0.7057655114898094,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.5793960989035886
+     },
+     {
+      "day": 43.67891203703704,
+      "real_top": 0.7145035200000002,
+      "grown_top": 0.7645367489848224,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.5819583333370513
+     }
+    ]
+   },
+   "85-536-T9-3": {
+    "loss": 8.335265259131237,
+    "parts": {
+     "top": 0.39670953663647707,
+     "bottom": 0.4997036403713406,
+     "count": 0.7037037037037037,
+     "length": 2.5068443609792945,
+     "top_length": 1.3006192519708217,
+     "survivors": 1.6458333333333333,
+     "heights": 0.15656337328341394,
+     "top_gaps": 0.5600295997973614,
+     "final_top": 0.5652584590554909,
+     "final_count": 0.0
+    },
+    "series": [
+     {
+      "day": 0.0,
+      "real_top": 0.17994447,
+      "grown_top": 0.17994447,
+      "real_count": 4,
+      "grown_count": 1,
+      "real_median_length": 0.18221382837685957,
+      "grown_median_length": 0.24172952537887846
+     },
+     {
+      "day": 0.6512268518518518,
+      "real_top": 0.2137746,
+      "grown_top": 0.1830397272683427,
+      "real_count": 5,
+      "grown_count": 2,
+      "real_median_length": 0.19533890543523316,
+      "grown_median_length": 0.23354115832469413
+     },
+     {
+      "day": 1.6970949074074073,
+      "real_top": 0.22413506,
+      "grown_top": 0.18801069965911593,
+      "real_count": 5,
+      "grown_count": 4,
+      "real_median_length": 0.20419061501236613,
+      "grown_median_length": 0.22726369345461264
+     },
+     {
+      "day": 2.59150462962963,
+      "real_top": 0.26016356,
+      "grown_top": 0.20612369661383295,
+      "real_count": 5,
+      "grown_count": 5,
+      "real_median_length": 0.21199894821024232,
+      "grown_median_length": 0.25407760676814345
+     },
+     {
+      "day": 4.5894560185185185,
+      "real_top": 0.27226477,
+      "grown_top": 0.23783603910266202,
+      "real_count": 6,
+      "grown_count": 5,
+      "real_median_length": 0.25461002092475443,
+      "grown_median_length": 0.30321519246138157
+     },
+     {
+      "day": 5.588773148148148,
+      "real_top": 0.31195016,
+      "grown_top": 0.25624992857573836,
+      "real_count": 6,
+      "grown_count": 5,
+      "real_median_length": 0.26385853017846606,
+      "grown_median_length": 0.3279591691433609
+     },
+     {
+      "day": 6.595821759259259,
+      "real_top": 0.32196042,
+      "grown_top": 0.2742053036208034,
+      "real_count": 7,
+      "grown_count": 5,
+      "real_median_length": 0.2655335400090507,
+      "grown_median_length": 0.35287714176735097
+     },
+     {
+      "day": 7.561296296296296,
+      "real_top": 0.33821326,
+      "grown_top": 0.2874444848908632,
+      "real_count": 8,
+      "grown_count": 5,
+      "real_median_length": 0.2754128357101827,
+      "grown_median_length": 0.3767467488330482
+     },
+     {
+      "day": 8.653587962962963,
+      "real_top": 0.37473952,
+      "grown_top": 0.29776652993048863,
+      "real_count": 8,
+      "grown_count": 5,
+      "real_median_length": 0.2841817422609818,
+      "grown_median_length": 0.4037383371575915
+     },
+     {
+      "day": 9.53054398148148,
+      "real_top": 0.39024409,
+      "grown_top": 0.3127672600257194,
+      "real_count": 9,
+      "grown_count": 6,
+      "real_median_length": 0.30141676275326623,
+      "grown_median_length": 0.4154106867160241
+     },
+     {
+      "day": 11.85925925925926,
+      "real_top": 0.39197445,
+      "grown_top": 0.348980323456326,
+      "real_count": 7,
+      "grown_count": 6,
+      "real_median_length": 0.31579029918677654,
+      "grown_median_length": 0.4708572585702785
+     },
+     {
+      "day": 12.527881944444445,
+      "real_top": 0.39261288,
+      "grown_top": 0.36131316229582383,
+      "real_count": 6,
+      "grown_count": 6,
+      "real_median_length": 0.37432747072644523,
+      "grown_median_length": 0.47522160063909485
+     },
+     {
+      "day": 13.666145833333333,
+      "real_top": 0.39274385,
+      "grown_top": 0.38179746037747553,
+      "real_count": 6,
+      "grown_count": 5,
+      "real_median_length": 0.362576639815275,
+      "grown_median_length": 0.4836194898135595
+     },
+     {
+      "day": 14.676782407407407,
+      "real_top": 0.39321699,
+      "grown_top": 0.39713200426915235,
+      "real_count": 5,
+      "grown_count": 5,
+      "real_median_length": 0.3854607417697934,
+      "grown_median_length": 0.4836194898135599
+     },
+     {
+      "day": 15.627372685185184,
+      "real_top": 0.39723487,
+      "grown_top": 0.42150793068914294,
+      "real_count": 5,
+      "grown_count": 6,
+      "real_median_length": 0.38651248072097,
+      "grown_median_length": 0.4803846997087252
+     },
+     {
+      "day": 16.71116898148148,
+      "real_top": 0.39780812,
+      "grown_top": 0.43807607830177114,
+      "real_count": 5,
+      "grown_count": 6,
+      "real_median_length": 0.4052866579156118,
+      "grown_median_length": 0.48581136036950573
+     },
+     {
+      "day": 17.5390625,
+      "real_top": 0.39814283,
+      "grown_top": 0.4533466899133496,
+      "real_count": 4,
+      "grown_count": 6,
+      "real_median_length": 0.4231775687641537,
+      "grown_median_length": 0.4842343315549512
+     },
+     {
+      "day": 18.537800925925925,
+      "real_top": 0.40227908,
+      "grown_top": 0.47172428576338454,
+      "real_count": 4,
+      "grown_count": 6,
+      "real_median_length": 0.41911726736148325,
+      "grown_median_length": 0.4893005387951853
+     },
+     {
+      "day": 19.531956018518517,
+      "real_top": 0.47355777,
+      "grown_top": 0.5037571688751087,
+      "real_count": 5,
+      "grown_count": 7,
+      "real_median_length": 0.41395148261459536,
+      "grown_median_length": 0.48361948981355957
+     },
+     {
+      "day": 20.536064814814814,
+      "real_top": 0.47435628,
+      "grown_top": 0.5261437199905374,
+      "real_count": 5,
+      "grown_count": 7,
+      "real_median_length": 0.4203018466352388,
+      "grown_median_length": 0.4836194898135598
+     },
+     {
+      "day": 21.532118055555557,
+      "real_top": 0.51067068,
+      "grown_top": 0.5500044590581806,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.3947684633818598,
+      "grown_median_length": 0.4836194898135597
+     },
+     {
+      "day": 22.533333333333335,
+      "real_top": 0.54708735,
+      "grown_top": 0.5709340837952629,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.3678330849560415,
+      "grown_median_length": 0.4836194898135597
+     },
+     {
+      "day": 23.550775462962964,
+      "real_top": 0.56325452,
+      "grown_top": 0.5916293692021622,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.36356527046407133,
+      "grown_median_length": 0.4836194898135596
+     },
+     {
+      "day": 24.555405092592594,
+      "real_top": 0.56480397,
+      "grown_top": 0.6072641171748129,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.35913422515001436,
+      "grown_median_length": 0.48361948981355973
+     },
+     {
+      "day": 31.532118055555557,
+      "real_top": 0.61375371,
+      "grown_top": 0.6625448438767528,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.48361948981355973
+     },
+     {
+      "day": 38.53211805555556,
+      "real_top": 0.61375371,
+      "grown_top": 0.7126719798757658,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.4836194898135596
+     },
+     {
+      "day": 45.53211805555556,
+      "real_top": 0.61375371,
+      "grown_top": 0.7612328905074038,
+      "real_count": 6,
+      "grown_count": 7,
+      "real_median_length": 0.0,
+      "grown_median_length": 0.48361948981355984
+     }
+    ]
+   }
+  }
+ },
+ "flowering_stop": {
+  "extra_days": 4.0,
+  "late_from": 7.0,
+  "late_to": 30.0,
+  "late_days": [
+   10.0,
+   17.0,
+   24.0
+  ],
+  "sigma_late": 0.1,
+  "count_slack": 2,
+  "final_top": {
+   "85-489-T9-1": {
+    "top": 0.68874714,
+    "scans": 14,
+    "iqr": 0.043693012499999906,
+    "cut_day": 20.679479166666667
+   },
+   "85-515-T9-2": {
+    "top": 0.7145035200000002,
+    "scans": 15,
+    "iqr": 0.19283607999999997,
+    "cut_day": 19.678912037037037
+   },
+   "85-536-T9-3": {
+    "top": 0.61375371,
+    "scans": 14,
+    "iqr": 0.20316963499999996,
+    "cut_day": 21.532118055555557
+   }
+  }
+ }
+}
