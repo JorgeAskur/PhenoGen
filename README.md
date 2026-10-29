@@ -15,6 +15,7 @@ The code here is the generator as it was **frozen on 2026-10-24 (G70)**. Its mod
 | `scripts/g70_final.py` | The same chain on the final split (reps 1–3 train, rep 4 held out). Writes `data/g70_final/f4/`. |
 | `scripts/g70_final_baselines.py` | New plants per genotype, plus the two baselines (neural sequence model, per-genotype median). |
 | `scripts/g71_genotype_interp.py` | Grows a plant between two genotypes. |
+| `scripts/plant_gif.py`, `scripts/growth_gif_blender.py` | Growth GIFs of any generated plant, rendered in Blender (no photos needed). |
 | `procmaize_arc/`, `procmaize_break/`, `procmaize_render_arc/` | PhenoFrame engine builds, as C++ source plus a prebuilt Windows x64 `maize_c_api.dll`. Rebuild with `build.bat`. |
 | `data/g70_final/f4/` | The final run's fitted models. `growth/` holds one growth fit per genotype. |
 | `data/g31_interim_variation.json` | Plant-to-plant variation spreads, shared by all folds. |
@@ -60,7 +61,49 @@ python -m phenoparse.g70_true_leaf 85-480-B73-1 --genotype B73 \
 
 **Many plants.** `python scripts/g70_final_baselines.py new 4` grows 20 new plants per genotype on 4 workers. New plant k starts from training seedling k mod 3, with seed 3001 + k.
 
-**Rendering.** `scripts/g69_remesh.py` remeshes with the render engine. `scripts/growth_gif_blender_photo.py` renders in Blender 5.
+**Rendering.** See [Make the GIFs](#make-the-gifs).
+
+## Make the GIFs
+
+You need **Blender 5** and, for MP4s, **ffmpeg** on `PATH`. The scripts look for Blender at `C:/Program Files/Blender Foundation/Blender 5.0/blender.exe`. Pass `--blender PATH` to `plant_gif.py`, or edit `blender=` at the top of the shell scripts. Every GIF first remeshes the plant with the render engine (`scripts/g69_remesh.py`). Blender then renders one frame per day with Cycles.
+
+### Any generated plant (no photos needed)
+
+```sh
+python scripts/plant_gif.py out/B73_new --label "New B73 plant" --out out/gifs/B73_new
+```
+
+- **Output:** `out/gifs/B73_new.gif`, `.mp4` and `_last.png`. Each frame is labelled with the day.
+- **Staging:** `scripts/growth_gif_blender.py`. A white pot stands on a dark stand against a white backdrop, framed like the facility side camera, with the plant's leaf plane turned towards the camera.
+- **Speed:** at the default `--samples 64 --width 600` a frame takes about 10–20 s. For a quick look, use `--samples 32 --width 400`.
+- **Reruns:** meshes and frames are kept in `out/gifs/B73_new_work/` and reused. Delete that folder after regrowing the plant.
+
+The input folder can be any of these:
+- a plant from [Grow a plant](#grow-a-plant);
+- a new plant from `data/g70_final/baselines/new/ours/<G>_<k>`;
+- a regrowth from `data/g70_final/f4/gen_g70/<plant>_s<seed>`;
+- a mix from `data/g71_interp/`.
+
+### Next to the real plant (needs the facility photos)
+
+These composite the generated plant into the facility's own cabinet photo, beside the real plant on the same days. The real plant is shown from the view that sees its leaves face-on each day.
+- **Paths:** set `RAW` in `scripts/facility_growth_gif.py` to the facility photos.
+- **Output:** the scripts write to `reports/deck_media/`. Create it first with `mkdir -p reports/deck_media`.
+- **Python:** they run `.venv/Scripts/python.exe`. Edit `py=` at their top if your Python is elsewhere.
+
+```sh
+sh scripts/g70_final_gifs.sh 85-541-B73-4                # held-out plant: real vs its regrowth (final run, seed 0)
+sh scripts/g70_final_newgifs.sh B73_00:85-480-B73-1      # a new plant, in the cabinet of the seedling it grew from
+python scripts/facility_growth_gif.py 85-480-B73-1       # the real plant alone, from the facility camera
+```
+
+| Script | Output (in `reports/deck_media/`) |
+|---|---|
+| `g70_final_gifs.sh` (no plant given: all 20 held-out plants) | `<plant>_real_vs_generated_G70final.gif`, `<plant>_generated_growing_G70final.gif` |
+| `g70_final_newgifs.sh` | `<seedling>_generated_growing_G70new_<G>_<k>.gif` |
+| `facility_growth_gif.py` | `<plant>_growing.gif` |
+
+`g70_final_gifs.sh` needs the regrowths in `data/g70_final/f4/gen_g70/`. To make them, run `python scripts/g70_final.py generate`.
 
 ## Calibrate
 
