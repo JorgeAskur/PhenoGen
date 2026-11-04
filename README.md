@@ -19,6 +19,7 @@ The code here is the generator as it was **frozen on 2026-10-24 (G70)**. Its mod
 | `procmaize_arc/`, `procmaize_break/`, `procmaize_render_arc/` | PhenoFrame engine builds, as C++ source plus a prebuilt Windows x64 `maize_c_api.dll`. Rebuild with `build.bat`. |
 | `data/g70_final/f4/` | The final run's fitted models. `growth/` holds one growth fit per genotype. |
 | `data/g31_interim_variation.json` | Plant-to-plant variation spreads, shared by all folds. |
+| `data/generator_v34/` | The final generator v3.4's four fitted inputs (see [Final generator v3.4](#final-generator-v34)). |
 | `data/g55_breaks/`, `data/g64_engine_table.json` | Inputs to the break and leaf-shape stages. |
 | `reports/g6*_photo_*.json`, `reports/g70_shapes.json`, `reports/g64_skeleton.json` | Calibration targets measured from the facility photos, so the photos are not needed. |
 | `reports/g21_consolidated_*.json` | Which plants are consolidated; the split reads this. |
@@ -62,6 +63,25 @@ python -m phenoparse.g70_true_leaf 85-480-B73-1 --genotype B73 \
 **Many plants.** `python scripts/g70_final_baselines.py new 4` grows 20 new plants per genotype on 4 workers. New plant k starts from training seedling k mod 3, with seed 3001 + k.
 
 **Rendering.** See [Make the GIFs](#make-the-gifs).
+
+## Final generator v3.4
+
+v3.4 is the generator used in the paper. Its code is the frozen code above, unchanged; only four fitted inputs differ, all fitted on the 60 training plants (reps 1–3) and stored in `data/generator_v34/` (checksums in `inputs.sha256`):
+
+| File | What changed from the frozen run |
+|---|---|
+| `variation.json` | Plant-to-plant spreads re-estimated on the 60 training plants (the frozen ones came from 6 interim plants and set the leaf-length draw to zero) |
+| `model.json` | Height spread 0.111 → 0.134, fitted to the training plants' per-day height spread minus measurement noise |
+| `posture.json`, `hang.json` | Leaf width refit per genotype (gap to the training plants 0.60 → 0.40 SD), with the leaf shape's width scale compensating so the look is unchanged |
+
+To grow with v3.4, swap these four arguments into the command above:
+
+```sh
+  --variation data/generator_v34/variation.json --model data/generator_v34/model.json \
+  --posture data/generator_v34/posture.json --hang data/generator_v34/hang.json
+```
+
+On the held-out plants (rep 4, scored once per version), v3.4 covers 57% of plant-days with each genotype's 10–90% band (frozen: 41%; 80% is the ideal), with genotype ranking (0.56) and the sign of genotype differences (93%) unchanged. For distribution tests, give each genotype its own seeds (the paper uses 20000 + 100 · genotype index + k): a plant's draws depend only on its seed, so the shared seeds 3001 + k give every genotype the same 20 draws.
 
 ## Make the GIFs
 
