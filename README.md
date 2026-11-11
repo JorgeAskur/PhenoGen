@@ -2,94 +2,87 @@
 
 This generator grows synthetic maize plants day by day from a real seedling scan. Each day it writes the plant as a PhenoFrame descriptor and a mesh. It combines the EvoEngine L-system growth model with models fitted to reconstructed greenhouse plants: 20 genotypes, replicates 1–3 for training and replicate 4 held out.
 
-It is the generator of the paper *From Real Plants to Synthetic 4D Maize: Reconstructing and Growing Plants by Genotype*. The code is frozen as of 2026-10-24 (G70). The paper uses **v3.4**, which is the same code with four refitted inputs in `data/generator_v34/`.
+It is the generator of the paper *From Real Plants to Synthetic 4D Maize: Reconstructing and Growing Plants by Genotype*.
 
-`python scripts/check_frozen.py` lists the files changed since the freeze. Three files are changed on purpose, and none of the changes affects outputs (plants regrow byte for byte):
-- `g23_growth_fit.py` and `r74_real_comparison.py` read their paths from environment variables;
-- `g4d_pipeline.py` falls back to a plant list when the raw scans are absent.
+**Freeze check.** The code was frozen on 2026-10-24, and `python scripts/check_frozen.py` lists the files changed since. Three are changed on purpose, and none of the changes affects outputs (plants regrow byte for byte):
+- paths can be set by environment variables;
+- the plant list can come from the shipped reports when the raw scans are absent.
 
-## What you need besides this repository
+## Setup
 
-To grow plants, you need only the first three rows. Everything else the generator reads is in the repository:
-- the EvoEngine profiles and binding, `maize_calibration.exe` and the L-system axiom, in `external/` (see `external/README.md`);
-- each seedling's first scan, in `data/g21_consolidated/`;
-- the plant list and split, in `reports/`.
+1. Install Python 3.13 and run `pip install -r requirements.txt`.
+2. Install **PhenoFrame** (`pymaize`): `pip install -e` from <https://github.com/JorgeAskur/PhenoFrame>.
+3. On Windows, have the Microsoft Visual C++ 2015–2022 x64 runtime, which the L-system build uses.
 
-| What | Used by | Where to set it |
-|---|---|---|
-| Python 3.13 and `pip install -r requirements.txt` | everything | |
-| **PhenoFrame** (`pymaize`), `pip install -e` from <https://github.com/JorgeAskur/PhenoFrame> | everything | `SEARCH_PATHS` in `phenoparse/maize_api.py` if not installed |
-| Microsoft Visual C++ 2015–2022 x64 runtime | `external/lsystem/bin/maize_calibration.exe`, run on every generated plant | |
-| Your own EvoEngine-maize checkout or L-system build (optional; the copies in `external/` are the default) | every generated plant | env `EVOENGINE`, `MAIZE_CALIBRATION_EXE`, `LSYSTEM_HANDOFF` |
-| The full **consolidated real plants**, copied into `data/g21_consolidated/` (7.3 GB; ignored by git) | calibration only | |
-| **Raw greenhouse folder** (20 genotypes, voxels and skeletons) | calibration only | env `REAL_ROOT` |
-| **Maize.exe** from <https://github.com/JorgeAskur/ProceduralModelMaize>, branch `newgen` | dataset tassels only | env `MAIZE_EXE` |
-| **Blender 5**, and ffmpeg for MP4s | GIFs and dataset renders only | `--blender`, or `blender=` in the shell scripts |
-| **Facility photos** | only to remeasure the photo targets or to composite over real photos | `RAW` in `scripts/g62_best_view.py`, `scripts/facility_growth_gif.py` |
-
-The files in `external/` are included with the EvoEngine maintainers' permission. They stay under their own license (`external/*/LICENSE`).
+Everything else the generator reads is in the repository:
+- the EvoEngine genotype profiles and the L-system build, in `external/` (see `external/README.md`);
+- each seedling's first scan;
+- the fitted models.
 
 Run every command from the repository root.
 
-## Grow a plant (v3.4)
+## Grow plants
 
 ```sh
-python -m phenoparse.g70_true_leaf 85-480-B73-1 --genotype B73 \
-  --params "data/g70_final/f4/growth/B73_85-480-B73-1+85-504-B73-2+85-523-B73-3.json" \
-  --model data/generator_v34/model.json --posture data/generator_v34/posture.json \
-  --hang data/generator_v34/hang.json --variation data/generator_v34/variation.json \
-  --breaks data/g70_final/f4/g63.json --spread data/g70_final/f4/g62.json --shape data/g70_final/f4/g64.json \
-  --life data/g70_final/f4/g66.json --photo data/g70_final/f4/g70.json --development data/g70_final/f4/g26.json \
-  --seed 3001 --out out/B73_new
+python grow.py B73 --out out/B73_new --seed 3001                          # one plant from B73's first training seedling
+python grow.py B73 --out out/B73 --count 20 --seed 20000 --workers 4      # 20 plants (seedling k mod 3, seed 20000 + k)
+python grow.py B73 --out out/B73_regrown --seedling 85-541-B73-4 --seed 0 # regrow a held-out plant from its first scan
 ```
 
-- **Arguments.** The first argument is the seedling, a real training plant. The plant grows over that seedling's scan days, and `--seed` fixes every random draw.
+- **Seeds.** A plant's random draws depend only on its seed. Give each genotype its own seeds when comparing genotypes.
 - **Output.** One `day_XXX.X/` folder per day, holding:
   - `plant.xml`: the descriptor;
-  - `plant_seen.xml`: what a scan would show;
+  - `plant_seen.xml`: what a scan would show (no whorl leaves, held dying leaves or hanging tips);
   - `plant.obj`: the mesh;
   - `tracks.json`: leaf identities across days.
-- **Frozen G70 inputs.** Use `data/g70_final/f4/{model,g25,g69}.json` and `data/g31_interim_variation.json` in place of the four v3.4 files.
-- **Many plants.** `python scripts/g70_final_baselines.py new 4` grows 20 new plants per genotype on 4 workers.
-  - Plant k starts from training seedling k mod 3, with seed 3001 + k.
-  - For distribution tests, give each genotype its own seeds: the paper uses 20000 + 100·(genotype index) + k.
+
+## Between two genotypes
+
+```sh
+python blend_genotypes.py run B73 CML247       # plants at mixes t = 0, 0.25, 0.5, 0.75, 1
+python blend_genotypes.py check B73 CML247     # t = 0 and 1 reproduce the plain genotypes byte for byte
+```
 
 ## Virtual scans
 
-`scripts/scan_plant.py` scans a generated plant on every day, or on chosen days (`--days`):
-
 ```sh
-python scripts/scan_plant.py out/B73_new out/B73_new_scans [--mode rig|carve|both] [--days 10 20 30]
+python scan_plant.py out/B73_new out/B73_new_scans [--mode rig|carve|both] [--days 10 20 30]
 ```
 
-- **`rig`** writes `plant_mesh.obj`, the rig's carved hull. The plant is carved at the 10 side angles on the rig's 512³ grid, as a real scan is delivered.
-- **`carve`** writes `carved.ply`, a carved point cloud on a 1.96 mm grid, as used for the paper's scan realism.
+- **`rig`** writes `plant_mesh.obj`, the hull carved from the greenhouse rig's 10 side views on its 512³ grid. A real scan arrives in the same format.
+- **`carve`** writes `carved.ply`, a point cloud carved on a 1.96 mm grid.
 
-## Synthetic dataset: 128k plants with tassels
+## Make a dataset
 
-`scripts/g124_tassel_dataset.py` builds PhenoFrameTassel128k: 128,000 v3.4 plants. It is not used in the paper.
+`make_dataset.py` builds a dataset of generated plants: one plant per index, each grown to a random day, with a tassel once the plant is past its genotype's tasseling day, and seen by one camera.
 
-- **Plant `i`:** genotype `i mod 20`, seed 10,000,000 + `i`, grown on one random day, skewed toward older plants.
-- **Tassel:** added past the genotype's tassel day, so about half of the plants have one.
+- **Plant `i`:** genotype `i mod 20` and seed 10,000,000 + `i`. The day is skewed toward older plants, and about half of the plants carry a tassel.
 - **Files per plant:**
-  - `.ply`: 8,192 single-view points with `semantic` labels (0 stem, 1 leaf, 2 tassel) and `instance` labels;
+  - `.ply`: 8,192 visible points (x, y, z as doubles) with `semantic` labels (0 stem, 1 leaf, 2 tassel) and `instance` labels (0 stem, k + 1 for leaf k, last for the tassel);
   - `.xml`: the descriptor;
-  - `_camera_pose.json`;
-  - `_skeleton.obj` and `_skeleton.xml`;
-  - `_mesh.obj`: the textured mesh;
-  - `_meta.json`.
-- **Storage:** shards of 1,000 plants (`shard_XXX.tar.gz`, about 1.85 GB each; about 235 GB in total).
+  - `_camera_pose.json`: camera to world, OpenGL convention;
+  - `_skeleton.obj` and `_skeleton.xml`: stem, leaf midribs and tassel;
+  - `_mesh.obj`: the textured mesh the points were taken from;
+  - `_meta.json`: genotype, day, seeds, tassel settings and camera.
+- **Storage:** plants are packed 1,000 to a shard (`shard_XXX.tar.gz`, about 1.85 GB) together with `maize.mtl` and `textures/`.
+
+**Setup.** On top of [Setup](#setup), the tassels need **Maize.exe**:
+1. Build it from <https://github.com/JorgeAskur/ProceduralModelMaize>, branch `newgen` (Visual Studio 2022, x64 Release, vcpkg).
+2. Set the environment variable `MAIZE_EXE` to its path.
+3. Check it: `Maize.exe --headless --from-xml plant.xml --output test --export-skeleton` should write `test.obj` and `test_skeleton.obj`.
 
 ```sh
-python scripts/g124_tassel_dataset.py sample 7 out/g124_check     # one plant, to check the setup (~15 s)
-G124_TEST=1 python scripts/g124_tassel_dataset.py work             # 2 tiny shards, to test the shard machinery
-python scripts/g124_tassel_dataset.py work                         # full set: one per worker, any number of workers
-python scripts/g124_tassel_dataset.py status
+python make_dataset.py sample 7 out/check                                # one plant, to check the setup (~15 s)
+python make_dataset.py work --out D:/maize_dataset --plants 10000 --workers 4
+python make_dataset.py status --out D:/maize_dataset --plants 10000
+python make_dataset.py render out/check                                  # Blender renders from each plant's camera
+python make_dataset.py preview out/check out/check/preview.png           # mesh, cloud by class, cloud by instance
 ```
 
-- **Output folder:** set `G124_OUT_ROOT`; shards go to `$G124_OUT_ROOT/PhenoFrameTassel128k/`.
-- **Workers:** they claim shards, can be stopped and restarted at any time, and retry failed plants. Each plant takes 13–30 s, and a worker needs about 1 GB.
-- **Checking:** `scripts/g124_preview.py` and `scripts/g124_render_blender.py` show sample plants.
+- **Size:** `--plants` is rounded up to whole shards.
+- **Time:** a plant takes 13–30 s, and each worker needs about 1 GB of memory.
+- **Restarts:** workers can be stopped and restarted at any time. A restarted worker continues the open shards and retries failed plants.
+- **Staging:** each worker builds its shard locally under `data/` and moves it to `--out` when it is complete.
 
 ## GIFs
 
@@ -97,22 +90,24 @@ python scripts/g124_tassel_dataset.py status
 python scripts/plant_gif.py out/B73_new --label "New B73 plant" --out out/gifs/B73_new
 ```
 
-- **What it makes:** a Blender render of every day, saved as `.gif`, `.mp4` and `_last.png`. Use `--samples 32 --width 400` for a quick look.
-- **Over the real photos:** `scripts/g70_final_gifs.sh` and `scripts/g70_final_newgifs.sh` composite generated plants into the facility photos, next to the real plant. They need the photos and write to `reports/deck_media/`.
+This renders every day in Blender 5 and writes `.gif`, `.mp4` (with ffmpeg) and `_last.png`. Pass `--blender PATH` if Blender isn't in the default location, and use `--samples 32 --width 400` for a quick look.
 
 ## Calibrate
 
-`python scripts/g70_final.py all` refits every model on the training plants and writes `data/g70_final/f4/`. Back that folder up first. `python scripts/g56_dev_folds.py STAGE FOLD --method g70` runs the development folds 1–3.
+```sh
+python calibrate.py all --real-plants D:/consolidated --raw D:/greenhouse_raw    # the whole chain
+python calibrate.py STAGE [GENOTYPE ...] --real-plants ... --raw ...            # one stage
+python calibrate.py STAGE --dev-fold 1 ...                                      # develop with replicate 1 held out
+```
 
-The stages, in order, are `fits`, `models`, `prep`, `calibrate`, `count`, `genostage`, `breaks`, `spread`, `breakcal`, `photoshape`, `life`, `reach`, `arc`, `photoleaf`, `generate` and `realism`. `scripts/g92_final_calibration.py` is the v3.4 round. Rules:
-- Keep replicate 4 held out.
-- No tassels in calibration.
-- Native descriptor parameters only.
-
-## Between two genotypes
-
-`python scripts/g71_genotype_interp.py run B73 CML247` grows plants at the mixes t = 0, 0.25, 0.5, 0.75 and 1. Numbers are blended linearly, and curves and samples through their quantiles. `check` confirms that t = 0 and t = 1 reproduce the plain genotypes byte for byte.
+- **Inputs:** calibration needs the full consolidated real plants (one descriptor per scan day, 7.3 GB) and the raw greenhouse folder (voxels and skeletons).
+- **Stages, in order:** `fits`, `models`, `prep`, `calibrate`, `count`, `genostage`, `breaks`, `spread`, `breakcal`, `photoshape`, `life`, `reach`, `arc`, `photoleaf`, `generate`, `realism`, and then `final-round` for leaf emission and width.
+- **Before you start:** calibration overwrites the shipped models, so back up `data/` first.
+- **Rules:**
+  - Keep replicate 4 held out.
+  - Leave out tassels.
+  - Change only the descriptor's own parameters.
 
 ## Engine DLLs
 
-`procmaize_*/build/maize_c_api.dll` are prebuilt for Windows x64. On another platform, rebuild them from the source in each folder; `build.bat` shows the flags.
+The engine DLLs (`procmaize_*/build/maize_c_api.dll`) are prebuilt for Windows x64. On another platform, rebuild them from the source in each folder; `build.bat` shows the flags.

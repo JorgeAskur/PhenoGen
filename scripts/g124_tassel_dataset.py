@@ -54,6 +54,10 @@ N, SHARD, SEED0, N_POINTS = 128_000, 1_000, 10_000_000, 8192
 OUT_NAME = "PhenoFrameTassel128k"
 DATA = ROOT / "data" / "g124_tassel_dataset"
 OUT = Path(os.environ.get("G124_OUT_ROOT", "Z:/data/vazque81/MaizeData")) / OUT_NAME   # where shards are written
+if os.environ.get("DATASET_OUT"):                # make_dataset.py --out: the shard folder itself
+    OUT = Path(os.environ["DATASET_OUT"])
+if os.environ.get("DATASET_PLANTS"):             # make_dataset.py --plants: a smaller or larger set (whole shards)
+    N = -(-int(os.environ["DATASET_PLANTS"]) // SHARD) * SHARD
 WORK = DATA / "work"
 if os.environ.get("G124_TEST"):                  # a tiny run of the shard machinery: 2 shards of 2 plants
     N, SHARD, OUT, WORK = 4, 2, OUT.with_name(OUT_NAME + "_test"), DATA / "work_test"
@@ -579,7 +583,7 @@ def work() -> None:
 def status() -> None:
     done = sorted(OUT.glob("shard_*.tar.gz")) if OUT.exists() else []
     staged = sum(len(list(d.glob("*_meta.json"))) for d in (WORK / "stage").glob("shard_*")) if (WORK / "stage").exists() else 0
-    print(f"{len(done)} of {N // SHARD} shards on Z: ({len(done) * SHARD} plants), {staged} plants in open shards")
+    print(f"{len(done)} of {N // SHARD} shards done in {OUT} ({len(done) * SHARD} plants), {staged} plants in open shards")
 
 
 if __name__ == "__main__":
