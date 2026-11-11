@@ -2,21 +2,29 @@
 
 This generator grows synthetic maize plants day by day from a real seedling scan. Each day it writes the plant as a PhenoFrame descriptor and a mesh. It combines the EvoEngine L-system growth model with models fitted to reconstructed greenhouse plants: 20 genotypes, replicates 1–3 for training and replicate 4 held out.
 
-It is the generator of the paper *From Real Plants to Synthetic 4D Maize: Reconstructing and Growing Plants by Genotype*. The code is frozen as of 2026-10-24 (G70); `python scripts/check_frozen.py` lists changed files. The paper uses **v3.4**, which is the same code with four refitted inputs in `data/generator_v34/`.
+It is the generator of the paper *From Real Plants to Synthetic 4D Maize: Reconstructing and Growing Plants by Genotype*. The code is frozen as of 2026-10-24 (G70). The paper uses **v3.4**, which is the same code with four refitted inputs in `data/generator_v34/`.
+
+`python scripts/check_frozen.py` lists the files changed since the freeze. Three files are changed on purpose, and none of the changes affects outputs (plants regrow byte for byte):
+- `g23_growth_fit.py` and `r74_real_comparison.py` read their paths from environment variables;
+- `g4d_pipeline.py` falls back to a plant list when the raw scans are absent.
 
 ## What you need besides this repository
+
+To grow plants, you need only the first four rows. Each seedling's first scan is already in `data/g21_consolidated/`, and the plant list and split come from `reports/`.
 
 | What | Used by | Where to set it |
 |---|---|---|
 | Python 3.13 and `pip install -r requirements.txt` | everything | |
 | **PhenoFrame** (`pymaize`), `pip install -e` from <https://github.com/JorgeAskur/PhenoFrame> | everything | `SEARCH_PATHS` in `phenoparse/maize_api.py` if not installed |
-| **EvoEngine-maize**, branch `codex/maize-reconstruction-growth`: `Scripts/maize/native_profile_binding.py`, `Resources/MaizeProject/growth_share/profiles/<genotype>.profile.json`, `.../growth_share/fitting_parameter_bounds.csv` | every generated plant | `EVOENGINE` in `phenoparse/g23_growth_fit.py` |
-| **L-system growth build** (handoff `maize-lsystem-growth-2026-10-15`): `maize_calibration.exe` (run on every generated plant) and the axiom template `Resources/MaizeProject/growth_share/axioms/85-493-B104-1.maizelsdescriptor` | every generated plant | `EXE` in `phenoparse/g23_growth_fit.py`, `HANDOFF` in `phenoparse/g22_growth_axiom.py` |
-| **Consolidated real plants**, `data/g21_consolidated/` (7.3 GB). To grow a plant, only the seedling's first scan (`plant.xml`, `plant.obj`) is read: 4 MB for all 80 plants. | every generated plant; calibration reads all of it | |
-| **Raw greenhouse folder** (20 genotypes, voxels and skeletons) | the plant list and split, for calibration, many-plant runs and the dataset; not for one plant | `REAL_ROOT` in `phenoparse/r74_real_comparison.py` |
-| **Maize.exe** from <https://github.com/JorgeAskur/ProceduralModelMaize>, branch `newgen` | dataset tassels only | `MAIZE_EXE` |
+| **EvoEngine-maize**, branch `codex/maize-reconstruction-growth`: `Scripts/maize/native_profile_binding.py`, the genotype profiles `Resources/MaizeProject/growth_share/profiles/<genotype>.profile.json` and `.../growth_share/fitting_parameter_bounds.csv` | every generated plant | env `EVOENGINE` (the checkout's root) |
+| **L-system growth build** (handoff `maize-lsystem-growth-2026-10-15`): `maize_calibration.exe`, which runs on every generated plant, and the axiom template `Resources/MaizeProject/growth_share/axioms/85-493-B104-1.maizelsdescriptor` | every generated plant | env `MAIZE_CALIBRATION_EXE` (the exe), `LSYSTEM_HANDOFF` (the handoff root) |
+| The full **consolidated real plants**, copied into `data/g21_consolidated/` (7.3 GB; ignored by git) | calibration only | |
+| **Raw greenhouse folder** (20 genotypes, voxels and skeletons) | calibration only | env `REAL_ROOT` |
+| **Maize.exe** from <https://github.com/JorgeAskur/ProceduralModelMaize>, branch `newgen` | dataset tassels only | env `MAIZE_EXE` |
 | **Blender 5**, and ffmpeg for MP4s | GIFs and dataset renders only | `--blender`, or `blender=` in the shell scripts |
 | **Facility photos** | only to remeasure the photo targets or to composite over real photos | `RAW` in `scripts/g62_best_view.py`, `scripts/facility_growth_gif.py` |
+
+The EvoEngine and L-system files are not included because EvoEngine's license does not allow copying them into another repository. Get them from the EvoEngine maintainers.
 
 Run every command from the repository root.
 

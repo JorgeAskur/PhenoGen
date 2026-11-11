@@ -36,7 +36,8 @@ from pathlib import Path
 
 import numpy as np
 
-HANDOFF = Path(r"C:\Users\csuser\Documents\maize-lsystem-growth\maize-lsystem-growth-2026-10-15")
+HANDOFF = Path(__import__("os").environ.get(
+    "LSYSTEM_HANDOFF", r"C:\Users\csuser\Documents\maize-lsystem-growth\maize-lsystem-growth-2026-10-15"))
 TEMPLATE = HANDOFF / "Resources/MaizeProject/growth_share/axioms/85-493-B104-1.maizelsdescriptor"
 CENTERLINE_POINTS = 101
 

@@ -39,8 +39,9 @@ import numpy as np
 
 from . import g22_growth_axiom as g22
 
-EVOENGINE = Path(r"C:\Users\csuser\Documents\EvoEngine-maize")
-EXE = Path(r"C:\Users\csuser\Documents\maize-lsystem-growth\install-growth\bin\maize_calibration.exe")
+EVOENGINE = Path(__import__("os").environ.get("EVOENGINE", r"C:\Users\csuser\Documents\EvoEngine-maize"))
+EXE = Path(__import__("os").environ.get(
+    "MAIZE_CALIBRATION_EXE", r"C:\Users\csuser\Documents\maize-lsystem-growth\install-growth\bin\maize_calibration.exe"))
 PROFILES = EVOENGINE / "Resources/MaizeProject/growth_share/profiles"
 CONS = Path("data/g21_consolidated")
 OUT = Path("data/g23_growth_fit")

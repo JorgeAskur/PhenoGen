@@ -63,7 +63,14 @@ def genotype(plant: str) -> str:
 
 
 def plants() -> dict[str, list]:
-    """plant -> its scans (realdata sessions), in the reconstruction run's order."""
+    """plant -> its scans (realdata sessions), in the reconstruction run's order.
+    Without the raw greenhouse folder (REAL_ROOT), the plant list comes from the consolidated reports, with no scans:
+    enough for the train / held-out split, which reads only the names."""
+    import re
+    from phenoparse.r74_real_comparison import REAL_ROOT
+    if not Path(REAL_ROOT).is_dir():
+        names = (f.stem[len("g21_consolidated_"):] for f in sorted(Path(ROOT / "reports").glob("g21_consolidated_*.json")))
+        return {p: [] for p in names if re.fullmatch(r"\d+-\d+-[^-]+-\d+", p)}
     by = defaultdict(list)
     for s in recon.ordered()[0]:
         by[s.plant].append(s)

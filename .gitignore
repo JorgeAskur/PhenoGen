@@ -2,7 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 # data that is not in git (see README): consolidated real plants, generated outputs
-data/g21_consolidated/
+# the full consolidated set (7.3 GB) is not in git; each plant's first scan is tracked (added with git add -f)
+data/g21_consolidated/*
 data/g23_growth_fit/
 data/g56_dev/
 data/g70_final/f4/*/

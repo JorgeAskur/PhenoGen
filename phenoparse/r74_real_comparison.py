@@ -26,7 +26,7 @@ from .train import Shards, evaluate
 from .r8_conditions import have_pids, split_pids
 
 
-REAL_ROOT = Path("C:/Users/csuser/Downloads/20GENOTYPESGIC_voxel&skeletons/20GENOTYPESGIC_voxel&skeletons")
+REAL_ROOT = Path(__import__("os").environ.get("REAL_ROOT", "C:/Users/csuser/Downloads/20GENOTYPESGIC_voxel&skeletons/20GENOTYPESGIC_voxel&skeletons"))
 
 
 def make_manifest(root):
