@@ -10,21 +10,24 @@ It is the generator of the paper *From Real Plants to Synthetic 4D Maize: Recons
 
 ## What you need besides this repository
 
-To grow plants, you need only the first four rows. Each seedling's first scan is already in `data/g21_consolidated/`, and the plant list and split come from `reports/`.
+To grow plants, you need only the first three rows. Everything else the generator reads is in the repository:
+- the EvoEngine profiles and binding, `maize_calibration.exe` and the L-system axiom, in `external/` (see `external/README.md`);
+- each seedling's first scan, in `data/g21_consolidated/`;
+- the plant list and split, in `reports/`.
 
 | What | Used by | Where to set it |
 |---|---|---|
 | Python 3.13 and `pip install -r requirements.txt` | everything | |
 | **PhenoFrame** (`pymaize`), `pip install -e` from <https://github.com/JorgeAskur/PhenoFrame> | everything | `SEARCH_PATHS` in `phenoparse/maize_api.py` if not installed |
-| **EvoEngine-maize**, branch `codex/maize-reconstruction-growth`: `Scripts/maize/native_profile_binding.py`, the genotype profiles `Resources/MaizeProject/growth_share/profiles/<genotype>.profile.json` and `.../growth_share/fitting_parameter_bounds.csv` | every generated plant | env `EVOENGINE` (the checkout's root) |
-| **L-system growth build** (handoff `maize-lsystem-growth-2026-10-15`): `maize_calibration.exe`, which runs on every generated plant, and the axiom template `Resources/MaizeProject/growth_share/axioms/85-493-B104-1.maizelsdescriptor` | every generated plant | env `MAIZE_CALIBRATION_EXE` (the exe), `LSYSTEM_HANDOFF` (the handoff root) |
+| Microsoft Visual C++ 2015–2022 x64 runtime | `external/lsystem/bin/maize_calibration.exe`, run on every generated plant | |
+| Your own EvoEngine-maize checkout or L-system build (optional; the copies in `external/` are the default) | every generated plant | env `EVOENGINE`, `MAIZE_CALIBRATION_EXE`, `LSYSTEM_HANDOFF` |
 | The full **consolidated real plants**, copied into `data/g21_consolidated/` (7.3 GB; ignored by git) | calibration only | |
 | **Raw greenhouse folder** (20 genotypes, voxels and skeletons) | calibration only | env `REAL_ROOT` |
 | **Maize.exe** from <https://github.com/JorgeAskur/ProceduralModelMaize>, branch `newgen` | dataset tassels only | env `MAIZE_EXE` |
 | **Blender 5**, and ffmpeg for MP4s | GIFs and dataset renders only | `--blender`, or `blender=` in the shell scripts |
 | **Facility photos** | only to remeasure the photo targets or to composite over real photos | `RAW` in `scripts/g62_best_view.py`, `scripts/facility_growth_gif.py` |
 
-The EvoEngine and L-system files are not included because EvoEngine's license does not allow copying them into another repository. Get them from the EvoEngine maintainers.
+The files in `external/` are included with the EvoEngine maintainers' permission. They stay under their own license (`external/*/LICENSE`).
 
 Run every command from the repository root.
 

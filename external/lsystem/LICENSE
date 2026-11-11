@@ -1,0 +1,157 @@
+EvoEngine Source Available License
+Version 1.0
+
+Copyright (c) 2026 EvoEngine contributors.
+All rights reserved except as expressly stated in this License.
+
+This repository is source-available, not open source. The source is made
+visible so that people can inspect, study, discuss, and contribute directly to
+EvoEngine. No permission is granted to copy, reuse, redistribute, publish,
+sublicense, incorporate, or commercially use EvoEngine except as expressly
+allowed below or by separate written permission from the EvoEngine maintainers.
+
+1. Definitions
+
+"EvoEngine" means the software framework, editor, applications, source code,
+documentation, assets, images, project files, build scripts, test scripts, and
+other original materials made available in this repository, excluding Third
+Party Materials.
+
+"Third Party Materials" means third-party software, libraries, SDKs, assets,
+data, or other materials included in or referenced by this repository that are
+owned by others and governed by their own license terms.
+
+"Commercial Use" means any use that is primarily intended for, directed toward,
+or connected with commercial advantage, monetary compensation, revenue
+generation, paid services, internal business operations, commercial product
+development, commercial research and development, or other for-profit activity.
+
+"Contribution" means a pull request, patch, bug fix, documentation change,
+issue reproduction, test case, or other material submitted directly to the
+EvoEngine project for possible inclusion in EvoEngine.
+
+2. Permitted Inspection And Learning
+
+You may view, inspect, read, and study EvoEngine for personal, educational,
+noncommercial reference. You may make temporary local copies only as reasonably
+necessary to access and inspect the repository through normal source-control,
+browser, archival, or editor tooling.
+
+This permission is for learning and evaluation only. It does not grant any right
+to use EvoEngine as a framework, library, application base, asset source,
+documentation source, or component of any other project, product, service,
+dataset, model, or workflow.
+
+General ideas, concepts, techniques, and knowledge learned through lawful
+inspection are not restricted by this License. This License restricts copying,
+reuse, adaptation, redistribution, and other uses of EvoEngine's protected
+expression and materials.
+
+3. Contributions
+
+Collaboration on EvoEngine is welcome. You may fork, clone, build, test, and
+modify EvoEngine solely for the purpose of preparing and submitting
+Contributions directly to EvoEngine.
+
+This contribution permission does not grant any right to:
+
+- use EvoEngine or any portion of it in another project, product, service, or
+  workflow;
+- publish, distribute, sublicense, or maintain a public derivative version,
+  competing framework, or independent fork;
+- use EvoEngine for Commercial Use;
+- copy or adapt EvoEngine code, assets, documentation, or other materials for
+  another repository, project, publication, package, model, dataset, product, or
+  service.
+
+By submitting a Contribution to EvoEngine, you represent that you have the right
+to submit it and that it does not violate any third-party rights. You grant the
+EvoEngine maintainers a perpetual, worldwide, irrevocable, royalty-free,
+non-exclusive license to use, reproduce, modify, prepare derivative works of,
+publicly display, publicly perform, distribute, sublicense, and relicense your
+Contribution as part of EvoEngine or related EvoEngine materials.
+
+4. Prohibited Uses
+
+Except as expressly permitted by this License or by separate written permission
+from the EvoEngine maintainers, you may not:
+
+- copy, reproduce, redistribute, publish, sublicense, sell, rent, lease, host, or
+  otherwise make EvoEngine available to others;
+- modify, adapt, translate, transform, or create derivative works based on
+  EvoEngine, except solely to prepare Contributions directly to EvoEngine;
+- incorporate or use EvoEngine code, architecture-specific implementation,
+  assets, documentation, project files, build scripts, tests, or other materials
+  in another project, product, service, or workflow;
+- use EvoEngine for any Commercial Use;
+- use EvoEngine to train, fine-tune, evaluate, validate, or build a commercial
+  machine learning model, code generation model, dataset, or similar system;
+- remove, alter, or obscure copyright notices, license notices, attribution
+  notices, or proprietary notices;
+- use EvoEngine names, logos, trademarks, service marks, trade dress, or
+  branding except to identify the project in a truthful, non-misleading way.
+
+5. Third Party Materials
+
+Third Party Materials are not licensed under this License. They remain governed
+by their own license terms, notices, and restrictions. If there is a conflict
+between this License and the license for any Third Party Materials, the
+third-party license governs those Third Party Materials.
+
+You are responsible for identifying and complying with all applicable
+third-party license terms before using, building, or distributing anything that
+depends on Third Party Materials.
+
+6. No Patent Or Trademark License
+
+No patent rights, trademark rights, service mark rights, trade name rights,
+branding rights, or other similar rights are granted by this License, except for
+the limited truthful identification permission stated above.
+
+7. Separate Written Permission
+
+The EvoEngine maintainers may grant separate written permission or a separate
+commercial, research, academic, or collaboration license. Any such permission
+must be explicit and in writing. It may include different terms from this
+License.
+
+8. GitHub And Hosting Platform Terms
+
+If EvoEngine is made available through GitHub or another hosting platform, the
+platform's terms may grant limited rights required for that platform to host,
+display, archive, index, fork, or otherwise provide access to the repository.
+Those platform rights do not grant any additional permission to use EvoEngine
+outside the platform or beyond this License.
+
+9. Prior Versions
+
+This License applies to repository versions that include it. Earlier published
+versions may have been made available under different terms. This License does
+not retroactively revoke rights that were already validly granted under earlier
+license terms.
+
+10. Termination
+
+Any permission granted by this License terminates automatically if you violate
+its terms. Upon termination, you must stop all use of EvoEngine and delete all
+copies in your possession or control, except where retention is required by law
+or by ordinary backup systems that are not used for access.
+
+11. Disclaimer Of Warranty
+
+EvoEngine is provided "as is" and "as available", without warranty of any kind,
+whether express, implied, statutory, or otherwise, including warranties of
+merchantability, fitness for a particular purpose, title, non-infringement,
+accuracy, security, availability, or absence of defects.
+
+12. Limitation Of Liability
+
+To the maximum extent permitted by law, the EvoEngine maintainers, contributors,
+and copyright holders will not be liable for any direct, indirect, incidental,
+special, consequential, punitive, exemplary, or other damages, losses, costs, or
+liabilities arising from or related to EvoEngine or this License, even if advised
+of the possibility of such damages.
+
+13. Reservation Of Rights
+
+All rights not expressly granted by this License are reserved.
