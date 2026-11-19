@@ -213,3 +213,9 @@ python calibrate.py STAGE --dev-fold 1 ...                                      
 ## Engine DLLs
 
 The engine DLLs (`procmaize/maize_c_api.dll` and `procmaize_*/build/maize_c_api.dll`) are prebuilt for Windows x64. On another platform, rebuild them from the source in each folder; `build.bat` shows the flags.
+
+## License
+
+The code in this repository is released under the MIT License (see `LICENSE`), with these exceptions:
+- `external/` holds EvoEngine files included with the maintainers' permission. They stay under the EvoEngine Source Available License (`LICENSE` in each folder), which does not allow further copying or reuse outside this project.
+- `tinyxml2.cpp` and `tinyxml2.h` in the engine folders are TinyXML-2 by Lee Thomason, under the zlib license stated in those files.
