@@ -21,6 +21,7 @@ A-seedling t = 1 equals a direct frozen run of genotype B from A's seedling, and
 import copy
 import filecmp
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -41,6 +42,9 @@ FROZEN = ROOT / "data" / "g70_final" / "baselines" / "new" / "ours"
 TS = [0., .25, .5, .75, 1.]
 SEED = 3001
 MIX = "MIX"
+# leaf shapes: "paired" (scripts/g71_run.py: each leaf blends its A pick and its B pick, continuous in t; the default
+# since 2026-10-27) or "mixture" (the MIX sample list only: a leaf swaps to another sample as t changes)
+LEAVES = sys.argv[sys.argv.index("--leaves") + 1] if "--leaves" in sys.argv else "paired"
 INPUTS = ("breaks", "spread", "shape", "life", "hang", "photo", "model", "variation", "posture", "development")
 
 
@@ -155,13 +159,18 @@ def command(start: str, genotype: str, p: dict, out: Path) -> list:
             "--posture", p["posture"], "--development", p["development"]]
 
 
-def generate(start: str, genotype: str, p: dict, out: Path) -> None:
+def plants(A: str, B: str) -> Path:
+    return OUT / f"plants_{LEAVES}" / f"{A}-{B}"
+
+
+def generate(start: str, genotype: str, p: dict, out: Path, paired: str | None = None) -> None:
     if (out / "g70.json").exists():
         return
     out.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, **({"G71_PAIRED": paired} if paired else {})}
     with open(out / "run.log", "w") as log:
         code = subprocess.run([str(x) for x in command(start, genotype, p, out)], stdout=log, stderr=subprocess.STDOUT,
-                              stdin=subprocess.DEVNULL).returncode
+                              stdin=subprocess.DEVNULL, env=env).returncode
     print(f"{out.relative_to(OUT)}: exit {code}", flush=True)
     if code:
         raise SystemExit(code)
@@ -176,12 +185,13 @@ def run(A: str, B: str) -> None:
     for t in TS:
         p = build(A, B, t)
         for g, start in seedlings(A, B).items():
-            generate(start, MIX, p, OUT / "plants" / f"{A}-{B}" / f"from_{g}" / f"t{t:.2f}")
+            generate(start, MIX, p, plants(A, B) / f"from_{g}" / f"t{t:.2f}",
+                     f"{A},{B},{t!r}" if LEAVES == "paired" else None)
     # direct frozen runs for the swap checks: genotype B from A's seedling, A from B's
     training, _ = fin.split(R)
     for g, other in ((A, B), (B, A)):
         p = {**inputs(), "params": Path(h.fit_path(R, other, training[other])), "profiles": g23.PROFILES}
-        generate(seedlings(A, B)[g], other, p, OUT / "plants" / f"{A}-{B}" / f"from_{g}" / f"direct_{other}")
+        generate(seedlings(A, B)[g], other, p, plants(A, B) / f"from_{g}" / f"direct_{other}")
 
 
 def same(x: Path, y: Path) -> dict:
@@ -197,11 +207,11 @@ def same(x: Path, y: Path) -> dict:
 
 
 def check(A: str, B: str) -> None:
-    P = OUT / "plants" / f"{A}-{B}"
+    P = plants(A, B)
     rows = [same(P / f"from_{A}" / "t0.00", FROZEN / f"{A}_00"), same(P / f"from_{B}" / "t1.00", FROZEN / f"{B}_00"),
             same(P / f"from_{A}" / "t1.00", P / f"from_{A}" / f"direct_{B}"),
             same(P / f"from_{B}" / "t0.00", P / f"from_{B}" / f"direct_{A}")]
-    out = ROOT / "reports" / "g71_genotype_interp_check.json"
+    out = ROOT / "reports" / f"g71_genotype_interp_check_{LEAVES}.json"
     out.write_text(json.dumps(rows, indent=1))
     for r in rows:
         print(("IDENTICAL " if r["identical"] else "DIFFERENT ") + f"{r['a']} vs {r['b']} ({r['days']} days) {r['differences'][:5]}")
@@ -222,14 +232,14 @@ def summary(A: str, B: str) -> None:
     """Traits along each strip on the seedling's day nearest 10, 20 and its last day."""
     rows = []
     for g in (A, B):
-        P = OUT / "plants" / f"{A}-{B}" / f"from_{g}"
+        P = plants(A, B) / f"from_{g}"
         days = sorted(float(d.name[4:]) for d in (P / "t0.00").glob("day_*"))
         for want in (10., 20., days[-1]):
             day = min(days, key=lambda d: abs(d - want))
             for t in TS:
                 rows.append({"seedling": g, "day": day, "t": t,
                              **traits(P / f"t{t:.2f}" / f"day_{day:05.1f}" / "plant_seen.xml")})
-    out = ROOT / "reports" / "g71_genotype_interp.json"
+    out = ROOT / "reports" / f"g71_genotype_interp_{LEAVES}.json"
     out.write_text(json.dumps(rows, indent=1))
     keys = ["leaves", "height_cm", "length_cm", "width_cm", "angle_deg", "droop"]
     print("seedling  day    t     " + "  ".join(f"{k:>9s}" for k in keys))
@@ -237,7 +247,105 @@ def summary(A: str, B: str) -> None:
         print(f"{r['seedling']:8s} {r['day']:5.1f} {r['t']:5.2f}  " + "  ".join(f"{r[k]:9.2f}" for k in keys))
 
 
+N_POP = 12
+MIN_COMMIT_GB = 10      # a population run starts only with this much commit memory free (R370's fits keep priority)
+
+
+def commit_free_gb() -> float:
+    out = subprocess.run(["powershell", "-NoProfile", "-Command",
+                          "(Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1MB"],
+                         capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout
+    return float(out.strip().replace(",", "."))
+
+
+def population(A: str, B: str) -> None:
+    """N_POP plants per mix t: new plant k grows from seedling k mod 6 of the six training seedlings (A's three, then
+    B's), seed 3001 + k, so every mix sees the same seedlings and seeds. data/g71_interp/population/<A>-<B>/t<t>/k<k>."""
+    import time
+    training, _ = fin.split(R)
+    starts = training[A] + training[B]
+    for t in TS:
+        p = build(A, B, t)
+        for k in range(N_POP):
+            out = OUT / "population" / f"{A}-{B}" / f"t{t:.2f}" / f"k{k:02d}"
+            if (out / "g70.json").exists():
+                continue
+            while commit_free_gb() < MIN_COMMIT_GB:
+                time.sleep(60)
+            global SEED
+            SEED = 3001 + k
+            generate(starts[k % len(starts)], MIX, p, out, f"{A},{B},{t!r}")
+
+
+MORPH_TS = [round(.1 * i, 2) for i in range(11)]
+
+
+def morph(A: str, B: str) -> None:
+    """G72 (scripts/g72_keyed_rng.py): the strip from A's first training seedling, seed 3001, at t = 0, 0.1, ..., 1
+    with leaf-keyed draws and paired leaf shapes, so one plant changes continuously with t. Not the frozen generator.
+    Checks: t = 0 and t = 1 against direct G72 runs of A and B (the mix adds nothing at the ends).
+    data/g71_interp/morph/<A>-<B>/t<t>, direct_<G>; reports/g71_morph_check_<A>-<B>.json."""
+    import time
+    start = seedlings(A, B)[A]
+    M = OUT / "morph" / f"{A}-{B}"
+    keyed = {"G71_KEYED": "1"}
+    for t in MORPH_TS:
+        while commit_free_gb() < MIN_COMMIT_GB:
+            time.sleep(60)
+        generate_env(start, MIX, build(A, B, t), M / f"t{t:.2f}", {**keyed, "G71_PAIRED": f"{A},{B},{t!r}"})
+    training, _ = fin.split(R)
+    for g in (A, B):
+        p = {**inputs(), "params": Path(h.fit_path(R, g, training[g])), "profiles": g23.PROFILES}
+        generate_env(start, g, p, M / f"direct_{g}", keyed)
+    rows = [same(M / "t0.00", M / f"direct_{A}"), same(M / "t1.00", M / f"direct_{B}")]
+    (ROOT / "reports" / f"g71_morph_check_{A}-{B}.json").write_text(json.dumps(rows, indent=1))
+    for r in rows:
+        print(("IDENTICAL " if r["identical"] else "DIFFERENT ") + f"{r['a']} vs {r['b']} ({r['days']} days) {r['differences'][:5]}")
+
+
+def generate_env(start: str, genotype: str, p: dict, out: Path, env: dict) -> None:
+    if (out / "g70.json").exists():
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "run.log", "w") as log:
+        code = subprocess.run([str(x) for x in command(start, genotype, p, out)], stdout=log, stderr=subprocess.STDOUT,
+                              stdin=subprocess.DEVNULL, env={**os.environ, **env}).returncode
+    print(f"{out.relative_to(OUT)}: exit {code}", flush=True)
+    if code:
+        raise SystemExit(code)
+
+
+def pop_traits(A: str, B: str) -> None:
+    """Per plant and mix: what a scan shows (plant_seen.xml) on the seedling's day nearest 10 and 20 and its last
+    day; and the day each scan first shows its 6th, 8th and 10th leaf. reports/g71_population_<A>-<B>.json."""
+    rows = []
+    for t in TS:
+        for k in range(N_POP):
+            P = OUT / "population" / f"{A}-{B}" / f"t{t:.2f}" / f"k{k:02d}"
+            days = sorted(float(d.name[4:]) for d in P.glob("day_*"))
+            if not days:
+                continue
+            per = {d: traits(P / f"day_{d:05.1f}" / "plant_seen.xml") for d in days}
+            r = {"t": t, "k": k, "last_day": days[-1]}
+            for name, want in (("d10", 10.), ("d20", 20.), ("last", days[-1])):
+                d = min(days, key=lambda x: abs(x - want))
+                r.update({f"{name}_{key}": v for key, v in per[d].items()})
+            for n in (6, 8, 10):
+                r[f"day_leaf{n}"] = next((d for d in days if per[d]["leaves"] >= n), None)
+            rows.append(r)
+    out = ROOT / "reports" / f"g71_population_{A}-{B}.json"
+    out.write_text(json.dumps(rows, indent=1))
+    keys = ["last_leaves", "d20_leaves", "d20_height_cm", "last_height_cm", "last_length_cm", "day_leaf8"]
+    print("   t   n  " + "  ".join(f"{k:>16s}" for k in keys))
+    for t in TS:
+        rs = [r for r in rows if r["t"] == t]
+        cell = lambda k: (lambda v: f"{np.mean(v):7.2f} ± {np.std(v, ddof=1):5.2f}" if len(v) > 1 else "      -")(
+            [r[k] for r in rs if r[k] is not None])
+        print(f"{t:5.2f} {len(rs):3d}  " + "  ".join(f"{cell(k):>16s}" for k in keys))
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
-    A, B = (sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else ("B73", "CML247")
-    {"run": run, "check": check, "summary": summary}[what](A, B)
+    args = [a for i, a in enumerate(sys.argv) if a != "--leaves" and (i == 0 or sys.argv[i - 1] != "--leaves")]
+    A, B = (args[2], args[3]) if len(args) > 3 else ("B73", "CML247")
+    {"run": run, "check": check, "summary": summary, "population": population, "poptraits": pop_traits, "morph": morph}[what](A, B)

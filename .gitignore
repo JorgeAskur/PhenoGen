@@ -25,3 +25,5 @@ data/g124_tassel_dataset/test_*/
 data/g83_spread/
 data/g90_independent/
 data/g92_final/
+# blended inputs written by blend_genotypes.py
+data/blends/

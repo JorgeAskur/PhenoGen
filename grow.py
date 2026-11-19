@@ -7,6 +7,9 @@ Each plant starts from a real seedling of the genotype (its first scan) and grow
   (e.g. a held-out plant, to regrow it). Default 0. With --count, plant k starts from training seedling k mod 3.
 - --seed: fixes every random draw of the plant; with --count, plant k gets seed S + k. Give different genotypes
   different seeds when comparing them: a plant's draws depend only on its seed.
+- Each grown plant then gets the generator's last step (scripts/genotype_refine.py): it is moved onto its genotype's
+  mean curves and given the within-genotype spread real plants show. That spread is drawn from the plant folder's name
+  (with --count, <GENOTYPE>_<k>). --no-refine skips the step.
 Output: DIR/day_XXX.X/ per day (plant.xml, plant_seen.xml, plant.obj, tracks.json); with --count, DIR/<GENOTYPE>_<k>/.
 """
 import argparse
@@ -27,6 +30,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--count", type=int, default=0, help="grow N plants into DIR/<GENOTYPE>_<k>")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--no-refine", action="store_true", help="skip the genotype mean correction and spread")
     a = ap.parse_args()
 
     import os
@@ -50,6 +54,9 @@ def main() -> None:
         cmd = [str(x) for x in gen.command(plant, a.genotype, seedlings, seed, out)]
         code = subprocess.run(cmd, cwd=str(ROOT), stdin=subprocess.DEVNULL,
                               stdout=None if len(jobs) == 1 else subprocess.DEVNULL).returncode
+        if code == 0 and not a.no_refine:
+            import genotype_refine
+            genotype_refine.refine(out, a.genotype)
         print(f"{out}: {'done' if code == 0 else f'failed (exit {code})'}", flush=True)
         return code
 
