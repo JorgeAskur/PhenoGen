@@ -1,7 +1,7 @@
 """Which files differ from the frozen G70 generator (reports/g70_freeze.sha256, frozen 2026-10-24).
 
 Every file the freeze record lists and this repository ships is hashed and compared. Files the record lists but the
-repository does not ship (the reconstruction entry point, a few rendering helpers) are named as "not shipped".
+repository does not ship are named as "not shipped".
 
     python scripts/check_frozen.py
 Exit 0 when every shipped file is unchanged, 1 otherwise. A calibration change shows up here: that is expected, and is
