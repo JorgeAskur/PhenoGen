@@ -1,11 +1,16 @@
 # PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants
 
-This is the code of the paper *PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants*. It has three parts:
+This is the code of the paper *PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants*.
+
+- **Paper:** [arXiv:2612.25749](https://arxiv.org/abs/2612.25749)
+- **Data:** [4DMaize on Hugging Face](https://huggingface.co/datasets/JorgeAskur/4DMaize), the reconstructed greenhouse plants (a PhenoFrame descriptor and mesh for each plant and scan)
+
+The code has three parts:
 1. **Reconstruction** (`reconstruct.py scan|cloud`). It turns a 3D scan of a real maize plant into a **PhenoFrame** procedural descriptor (stem spline plus per-leaf parameters), labelled by construction.
 2. **Leaf tracking** (`reconstruct.py track`). It links a plant's reconstructed scans into one 4D sequence with stable leaf identities.
 3. **The 4D generator** (`grow.py`). It grows new plants of a measured genotype day by day, starting from a real seedling's first scan. Each day it writes a descriptor, a mesh and, optionally, a virtual scan made the way the greenhouse rig scans a real plant.
 
-The generator was fitted on reconstructed greenhouse plants: 80 plants of 20 maize genotypes, each scanned 47–61 times from seedling to tassel (4,165 scans). Replicates 1–3 of each genotype (60 plants) fit the generator, and replicate 4 is held out for evaluation. The trained networks and the fitted parameters for all 20 genotypes are included.
+The generator was fitted on reconstructed greenhouse plants: 80 plants of 20 maize genotypes, each scanned 47–61 times from seedling to tassel (4,165 scans). Replicates 1–3 of each genotype (60 plants) fit the generator, and replicate 4 is held out for evaluation. The trained networks and the fitted parameters for all 20 genotypes are included. The reconstructed plants themselves are the [4DMaize dataset](https://huggingface.co/datasets/JorgeAskur/4DMaize).
 
 ## Reconstruction
 
@@ -213,6 +218,20 @@ python calibrate.py STAGE --dev-fold 1 ...                                      
 ## Engine DLLs
 
 The engine DLLs (`procmaize/maize_c_api.dll` and `procmaize_*/build/maize_c_api.dll`) are prebuilt for Windows x64. On another platform, rebuild them from the source in each folder; `build.bat` shows the flags.
+
+## Citation
+
+```bibtex
+@misc{vazquez2026phenogenpergenotype4dplant,
+      title={PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants},
+      author={Jorge Vazquez and Alejandro Garcia and Zhongjie Ji and James Schnable and Bedrich Benes},
+      year={2026},
+      eprint={2612.25749},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.25749},
+}
+```
 
 ## License
 
